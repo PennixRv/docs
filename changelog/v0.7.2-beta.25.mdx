@@ -1,0 +1,16 @@
+---
+title: 'v0.7.2-beta.25'
+description: 'Protect shared Codex configuration and clarify delivery evidence and approvals.'
+---
+
+## Shared Codex configuration
+
+Initialization no longer overwrites an existing `.codex/config.toml`. Updates, removal and restore operate on the attributed Trellis prefix. Existing configurations without proof of ownership are left untouched, including when force or copy options are used.
+
+## Workflow
+
+Write numbered implementation steps with prerequisites, evidence and stop conditions. Keep execution progress separate from accepted contracts. Passing acceptance checks does not replace the native confirmation required for a specific write.
+
+## Upgrade
+
+No migration is required. Use `trellis update --dry-run` to inspect the generated changes; do not use an older `.codex/config.toml.new` as a replacement for the active file.
