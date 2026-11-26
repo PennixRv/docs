@@ -1,0 +1,14 @@
+---
+title: 'v0.7.2-beta.24'
+description: 'Keep active tasks moving when new evidence arrives and clarify phase exit criteria.'
+---
+
+## Workflow
+
+The decision and solution phases direct new evidence or changed requests to request intake. Supporting evidence leaves accepted work in place; a material change returns to the earliest affected phase without pausing unrelated authorized work.
+
+The decision phase hands off choices only when the meaningful alternatives can be compared. The solution phase can show a draft for discussion, but must resolve material choices and check a concrete failure or boundary case before asking for overall approval.
+
+## Upgrade
+
+No migration or task-state change is required. `trellis update --dry-run` shows changes to generated workflow assets before you update them.
