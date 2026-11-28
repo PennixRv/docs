@@ -1,0 +1,20 @@
+---
+title: 'v0.7.2-beta.26'
+description: 'Bind turn exits to native evidence and preserve approval and sandbox boundaries.'
+---
+
+## Native turn evidence
+
+Codex projects gain `task.py turn show|record` and project hooks that bind exit evidence to the actual session, turn, invocation and current task artifacts. Tickets are single-use; stale or changed inputs are rejected rather than matched to the newest runtime file.
+
+Stop requests at most two corrections before reporting protection failure. Questions, empty answers, cancellation, interruption and handoff admission remain distinct from task completion or implementation approval.
+
+## Continuous execution
+
+After a real answer resolves a wait, resume the native phase before accepting its current artifacts. Ending candidate expansion does not end the authorized request; independent authorized work continues while a dependent action is blocked.
+
+## Compatibility and upgrade
+
+The input rewrite is verified against Codex 0.172.0. Its required `allow` and `updatedInput` pair does not change native execution approval, sandbox permissions or other tool arguments. Disabled, untrusted or incompatible hooks are not functioning protection. A read-only tool sandbox cannot persist runtime exit evidence and must report the limitation rather than expand its permissions.
+
+Inspect `trellis update --dry-run`, then apply the native update and review project hook trust. Existing task records need no schema migration; other hosts retain their native behavior.
