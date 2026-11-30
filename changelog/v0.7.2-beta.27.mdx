@@ -1,0 +1,14 @@
+---
+title: 'v0.7.2-beta.27'
+description: 'Distinguish turn exits from task completion and check phase results against current evidence.'
+---
+
+## Turn stopping and continuation
+
+Codex turn records now distinguish verified bounded maintenance, necessary questions, concrete external blockers, and native task completion. An accepted Delivery Review and On-Site Closeout Phase is not a terminal task. Shared host guidance distinguishes lifecycle from the current phase and no longer loads retired workflow prompts.
+
+## Phase convergence
+
+The Decision Space Construction and Consolidation Phase evaluates unresolved choices; the Solution Design and Convergence Phase scales its design to actual delivery risks. Newly initialized complex routes can check accepted criteria IDs and evidence before approval using `task.py phase preflight`. Supported abbreviations still work. Required implementation and delivery cannot be skipped, and a route change does not manufacture an answer to an existing question.
+
+Preview with `trellis update --dry-run`, apply the native project update, and verify the assets in a fresh host process. Existing task records do not require a bulk migration.
