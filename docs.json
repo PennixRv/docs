@@ -119,6 +119,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "changelog/v0.7.2-beta.28",
                       "changelog/v0.7.2-beta.27",
                       "changelog/v0.7.2-beta.26",
                       "changelog/v0.7.2-beta.25",
@@ -432,6 +433,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "changelog/v0.7.2-beta.28",
                       "changelog/v0.7.2-beta.27",
                       "changelog/v0.7.2-beta.26",
                       "changelog/v0.7.2-beta.25",
@@ -772,6 +774,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "zh/changelog/v0.7.2-beta.28",
                       "zh/changelog/v0.7.2-beta.27",
                       "zh/changelog/v0.7.2-beta.26",
                       "zh/changelog/v0.7.2-beta.25",
@@ -1085,6 +1088,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "zh/changelog/v0.7.2-beta.28",
                       "zh/changelog/v0.7.2-beta.27",
                       "zh/changelog/v0.7.2-beta.26",
                       "zh/changelog/v0.7.2-beta.25",
@@ -1345,7 +1349,7 @@
     "links": [
       {
         "label": "Changelog",
-        "href": "/changelog/v0.7.2-beta.27"
+        "href": "/changelog/v0.7.2-beta.28"
       },
       {
         "label": "Tech Blog",
