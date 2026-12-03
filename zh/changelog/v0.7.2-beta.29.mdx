@@ -1,0 +1,12 @@
+---
+title: 'v0.7.2-beta.29'
+description: '在 Trellis 阶段接受前检查已保存的 Markdown。'
+---
+
+## 阶段接受前检查已保存的 Markdown
+
+阶段预检和接受可拦截当前已绑定 Markdown 中已知的中文加粗定界错误和未解析的网页引用标记。检查只报告文件和位置，不修改正文，也不回查已接受产物的格式。
+
+用 `python3 ./.trellis/scripts/markdown_format.py --preview <文件>` 查看只读预览。网页引用的来源须自行核实，检查器不代填链接。保存并读回修正后的正文，再绑定新版本后接受。
+
+新建项目默认启用。已有项目升级保留原设置；要启用时，在 `.trellis/config.yaml` 设置 `markdown_format_gate: true`。无需迁移任务。

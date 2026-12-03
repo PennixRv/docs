@@ -1,0 +1,12 @@
+---
+title: 'v0.7.2-beta.29'
+description: 'Catch known formatting errors before accepting a Markdown task artifact.'
+---
+
+## Validate the saved Markdown before acceptance
+
+Phase preflight and acceptance can reject a known Chinese bold-delimiter error or an unresolved web citation marker in the bound Markdown. The checks report the file and location without editing it. Previously accepted artifacts are not rechecked for formatting.
+
+Run `python3 ./.trellis/scripts/markdown_format.py --preview <file>` for a read-only preview. Verify citation destinations yourself; the checker does not supply links. After saving and verifying the correction, bind the new artifact revision before accepting it.
+
+Fresh projects enable the check by default. Updating an existing project leaves its choice unchanged; set `markdown_format_gate: true` in `.trellis/config.yaml` to enable it. No task migration is needed.
