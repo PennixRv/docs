@@ -1,0 +1,24 @@
+---
+title: 'v0.7.2-beta.30'
+description: 'Run approved Paseo packages in existing submodules and close their resources before acceptance.'
+---
+
+## Work in existing submodules
+
+Use `task.py delegate-bind --target-mode directory` to bind an approved implementation package to an existing checkout and its checked-out branch. Different submodules can run concurrently without additional source worktrees. The default `worktree` mode remains available for isolated work. An exact checkout claim prevents two controllers from writing the same checkout.
+
+Include `delegation-packages.json` in the parent's accepted contract artifacts before binding. It identifies each child, target, scope revisions and dependencies. Optional capacity and exclusive-resource declarations apply only when specified.
+
+## Match results to the inputs actually consumed
+
+The controller publishes the Agent identity before sending preparation, then automatically enters authorized implementation after verifying readiness. Follow-ups use Paseo's native queue, including while busy. Each persisted input has a candidate path; native timeline turns establish which inputs were consumed together. A receipt, an idle Agent or an unchanged HEAD does not establish a new result. Unknown sends require reconciliation, never a probe resend.
+
+Normal completion closes the queue, provider background work and native Agent before exact owner acceptance and implementation phase completion. Cancellation preserves source and history; unresolved input delivery retains the checkout claim. An accepted, normally closed Agent can be explicitly reused for another approved same-checkout package with matching settings.
+
+Runtime closure uses the public native MCP `kill_agent`, leaving history nonarchived and queryable. UI archive hides the inventories required for acceptance in Paseo 0.19.1; it is not the closeout operation. Empty-background evidence from a closed snapshot is restricted to the verified 0.19.1 semantics.
+
+## Upgrade the optional adapter with the workflow
+
+The adapter requires Node 22.16 or newer and the public operations supplied by official Paseo 0.19.1. CLI/core retain their existing Node requirement. Pennix admission uses its single configured local home; historical safety operations retain their original home.
+
+Use the native `trellis update` preview and conflict review for project assets. Existing format-2 and task-meta records retain their preservation and safe-closeout paths; do not convert them by inventing message identities. New execution uses the new package contract. System installation and Paseo data compatibility remain with their native owners.
