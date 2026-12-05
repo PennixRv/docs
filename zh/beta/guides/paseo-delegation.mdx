@@ -1,0 +1,91 @@
+---
+title: '通过 Paseo 委派实施'
+description: '复用现有 checkout 或独立工作树，在同一 Agent 语境中续接，并由任务 owner 接受准确结果。'
+---
+
+授权实施包已有明确源码 owner、允许路径和可验证结果时，可以使用 Paseo。主 Agent 提供输入并接受结果，委派 Agent 独立完成实施和检查，不要求用户逐步监督。只读调研或审查使用 [Teamwork](/zh/beta/guides/teamwork)。
+
+## 选择源码目标
+
+| 目标模式    | 源码位置                                                    | Owner 如何接受                                              |
+| ----------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| `directory` | 已在批准分支上的准确现有 checkout，包括独立管理的 submodule | 审查全部源码提交及该分支当前准确 HEAD，不假造 merge         |
+| `worktree`  | 使用批准执行分支的独立工作树                                | 按 owner 的 merge／快进路线集成，核验准确结果提交的祖先关系 |
+
+省略模式仍默认 `worktree`。希望多个 Agent 在不同现有 submodule 工作、不额外创建源码树时，显式选择 `directory`；每个目标分别具备批准包和 checkout claim。同一 Git checkout 内的不同子目录，不会因为路径不同就变成独立 owner。
+
+主控不会为满足委派而切分支、stash／reset 源码或初始化目标。初次进入要求批准的 HEAD 与干净源码；准确映射的候选报告按专门合同处理。确需互斥的共享服务或资源应显式声明。
+
+## 先批准包，再启动
+
+主任务必须有当前已接受的实施合同及原生实施授权。合同绑定 `delegation-packages.json`，逐包固定子任务、准确目标模式／路径、执行与集成分支、子需求版本和依赖。可选 `max_active`、`exclusive_resources` 表达实际容量和资源约束，不创建另一套调度器。
+
+父任务和子任务记录都放在控制主项目的 `.trellis/tasks/`，调用该项目的 Task CLI；包绑定源码目标，不在 submodule 再建任务台账。源码、测试和发行仍归实际组件 owner。目标无需安装 Trellis，委派也不授权初始化目标项目资产或信任。其他项目已有目标侧资产时保留兼容处理，不把它变成必须新增的前置。
+
+子任务提供 PRD、version 1 settings 与 requirements。先发现实际 provider／model／effort；受支持的委派执行使用 Codex 和显式 `full-access` mode，底层 sandbox、approval、reviewer、context 保留原生默认。`allowed_paths` 明确源码结果范围；必需工具与批准的准备动作写入包，不能靠对机器环境的猜测。
+
+完整包格式和当前参数见已安装的 `trellis-worktree-delegation` Skill：
+
+```bash
+python3 .trellis/scripts/task.py delegate-bind CHILD \
+  --target-mode directory --target-repo /absolute/component-checkout \
+  --integration-branch main --settings-ref settings.json \
+  --requirements-ref requirements.json --package-ref delegation-packages.json
+python3 .trellis/scripts/task.py delegate-start CHILD
+python3 .trellis/scripts/task.py delegate-wait CHILD --timeout-ms 3600000
+```
+
+绑定前通过原生任务接口设置子任务执行分支。`directory` 要求该分支已经检出，可以等于集成分支；`worktree` 使用不同的新执行分支。可选 adapter 有自己的 Node／SQLite 要求，基础 Trellis 不因此强制依赖 adapter。
+
+先保存身份，再发送准备提示。准备阶段只检查批准的前置并写入 `ready` 或 `blocked`，不能修改业务源码。就绪核验通过后，原生 wait 可发送已经授权的实施输入，不要求用户接力。超时或排队回执不表示结果完成。
+
+## 持续语境不延续旧授权
+
+在同一个未变包内追加需求：
+
+```bash
+python3 .trellis/scripts/task.py delegate-followup CHILD \
+  --instructions-ref followup.md
+```
+
+文件路径相对子任务。Agent 忙碌时使用原生队列，不默认 steer 或中断；每个输入保留消息身份与冻结上下文。多个排队输入可能合入同一原生 turn，结果只声明实际消费的输入。没有源码改动也要提交本轮结果，旧 HEAD 或 idle 都不能证明续接已经执行。
+
+新范围需要另一个独立批准包。正常接受并关闭运行态后，主控可在 checkout、配置及稳定 locator 匹配时，显式以 `--reuse-task OLD_CHILD` 绑定新包。复用的是语境，不是旧授权。取消时存在未消费或未知输入的 Agent 会被隔离，不能复用。
+
+一次性实施与后续复查按范围使用独立包或允许的 followup，不要求 Agent 永远保持存活。
+
+## 主控与节点的 Hooks 各司其职
+
+主会话负责用户决定、任务阶段、实施授权和最终接受。节点读取 `TRELLIS_DELEGATION_CONTEXT`，解析稳定 locator，并验证当前绑定、原生 Agent、目标与父授权。环境变量只定位证据，不授予权限。
+
+目标项目可以已有自己的 Trellis 资产和 Hooks，这不把节点变成该项目主控。节点交回指定 `ready`、`result` 或 `blocked`，不创建目标任务、不重跑规划，也不登记主控回合退出。上下文失效时报告阻断，不能回退成普通主控继续工作。
+
+主控仍保留有界 Stop 保护。只读观察和帮助不产生退出证据：
+
+```bash
+python3 .trellis/scripts/task.py turn show
+python3 .trellis/scripts/task.py turn record --help
+```
+
+真正的 `turn record` 仍需准确的 Hook 调用票据。从项目根目录执行一条直接 Python 命令，不和其他 shell 操作混合。工具返回答案或局部测试通过，都不等于任务完成。
+
+## 接受源码与关闭运行资源分别取证
+
+审查准确候选版本、输入消费、全部源码提交、净差、检查和剩余事项。按目标模式接受源码后，用准确 acceptance 引用执行原生核销。根仓 submodule gitlink 与组件源码分别接受。
+
+| 观察或动作                       | 能证明什么                                                 |
+| -------------------------------- | ---------------------------------------------------------- |
+| turn 结束／Agent idle            | 该 turn 不再运行；不代表源码接受或后台 writer 已停         |
+| cancel／interrupt                | 停止请求及已观察结果；不自动证明队列已撤回或运行态已关闭   |
+| 已验证的 runtime 关闭            | 在已核对的原生合同下，没有活动 turn、所属队列或后台 writer |
+| 归档                             | 改变历史可见性，不能代替关闭 writer                        |
+| `retained`                       | 源码与证据已保全，不表示结果接受                           |
+| Owner 接受并完成 integrated 核销 | 准确结果已接受，必要资源／claim 收尾已有证据               |
+
+正常核销关闭 provider runtime，保留未归档历史。未知创建／发送结果按保存的身份观察和对账，不通过重发探测。只停止本方输入和后台工作，不删除历史、清空他人队列或凭进程消失推断关闭。
+
+## 更新后验证真正的 Hook 路径
+
+组件通过 owner 管理入口升级，再用原生 `trellis update` 更新项目资产。自定义文件与归属冲突在更新中解决，不复制文件覆盖安装树。Codex 项目信任及准确的已变更 Hook 必须有效；显式不信任或全局关闭 Hooks 的选择不会被自动覆盖。
+
+验收时分别确认 Hook 可信库存和真实执行：在自身启用 Hooks 的目标运行节点，核验节点上下文出现且没有新建主控 task／turn 状态。不启用 Hooks 的 provider 测试和手工输入 Hook JSON 分别有其用途，不能证明这条真实运行路径。

@@ -1,0 +1,91 @@
+---
+title: 'Delegate implementation with Paseo'
+description: 'Use existing checkouts or worktrees, continue the same agent context, and accept results through the owning task.'
+---
+
+Use Paseo when an authorized implementation package has a clear source owner, allowed paths and a verifiable result. The main agent supplies the package and accepts its result; the delegated agent completes implementation and checks without asking the user to supervise its intermediate steps. Use [Teamwork](/beta/guides/teamwork) for read-only investigation or review instead.
+
+## Choose the source target
+
+| Target mode | Source location                                                                                          | Owner acceptance                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `directory` | An existing exact checkout, including an independently managed submodule, already on the approved branch | Review every source commit and the exact current HEAD on that branch; no artificial merge                |
+| `worktree`  | An independent execution worktree with its approved execution branch                                     | Integrate through the owner's merge/fast-forward route and verify the exact result commit is an ancestor |
+
+`worktree` remains the default when the mode is omitted. Select `directory` explicitly to let agents work in different existing submodules without creating additional source trees. Each target needs its own approved package and checkout claim. Different directories within the same Git checkout do not become independent owners merely because their names differ.
+
+The controller does not switch branches, stash/reset source or initialize a target to make delegation work. Initial entry requires the approved HEAD and clean source; precisely mapped candidate reports are handled by their own contract. Shared services or other exclusive resources must be declared when they actually need exclusion.
+
+## Approve the package before launching
+
+The main task must have a current accepted implementation contract and native implementation authorization. The contract binds `delegation-packages.json` with each child task, exact target mode/path, execution and integration branches, child requirements revisions and dependencies. Optional `max_active` and `exclusive_resources` express the chosen capacity and resource constraints; they do not create another scheduler.
+
+Keep parent and child task records in the controller project's `.trellis/tasks/`. Run that project's Task CLI; bind each package to its source target rather than creating a task ledger inside the submodule. The source owner still owns code, tests and publication. A target does not need Trellis, and delegation does not authorize initializing its project assets or trust. Existing target-side assets in other projects remain a compatibility case, not a prerequisite to add them.
+
+Each child supplies its PRD, version-1 settings and requirements. Discover the actual provider/model/effort first; supported delegated execution uses Codex and explicit `full-access` mode while lower-level sandbox, approval, reviewer and context settings retain native defaults. `allowed_paths` must identify the source result. Required tools and approved setup belong in the package, not in assumptions about the target machine.
+
+Use the installed `trellis-worktree-delegation` Skill for the complete package schema and current native arguments:
+
+```bash
+python3 .trellis/scripts/task.py delegate-bind CHILD \
+  --target-mode directory --target-repo /absolute/component-checkout \
+  --integration-branch main --settings-ref settings.json \
+  --requirements-ref requirements.json --package-ref delegation-packages.json
+python3 .trellis/scripts/task.py delegate-start CHILD
+python3 .trellis/scripts/task.py delegate-wait CHILD --timeout-ms 3600000
+```
+
+The child execution branch is set through the native task interface before binding. For `directory`, it must already be checked out and may equal the integration branch. For `worktree`, use a distinct new execution branch. The optional adapter has its own Node/SQLite requirements; basic Trellis does not gain a mandatory adapter dependency.
+
+Identity is saved before the preparation prompt. Preparation checks only the approved prerequisites and writes `ready` or `blocked`; it cannot modify business source. Once readiness is verified, native wait can send the already-authorized implementation input. A timeout or queued receipt is not a completed result.
+
+## Continue without losing ownership
+
+For a new requirement within the same unchanged package:
+
+```bash
+python3 .trellis/scripts/task.py delegate-followup CHILD \
+  --instructions-ref followup.md
+```
+
+The file is child-task-relative. Busy agents receive native queued input, not a default steer or interruption. Every input keeps its message identity and frozen context. Results identify the inputs actually consumed, including when several queued inputs share a native turn. A no-op still needs its own current result; an old HEAD or an idle agent does not prove that a follow-up ran.
+
+A new scope needs a separately approved package. After normal acceptance and runtime closure, the controller may explicitly bind a new same-checkout package with `--reuse-task OLD_CHILD` when the agent's configuration and stable locator match. This preserves context, not old authority. Canceled agents with unconsumed or unknown input are quarantined and cannot be reused.
+
+One-shot implementation and a later review can use separate packages or a permitted follow-up according to their scope. There is no requirement to keep an agent alive indefinitely.
+
+## Keep controller and node Hooks separate
+
+The main session owns user choices, task phases, implementation authority and final acceptance. Delegated nodes read `TRELLIS_DELEGATION_CONTEXT`, resolve its stable locator and validate the current binding, native agent, target and parent authority. The environment variable locates evidence; it grants no permission by itself.
+
+A target may have its own Trellis assets and Hooks. That does not turn the delegated agent into its controller. A node returns the designated `ready`, `result` or `blocked` candidate; it does not create target tasks, repeat planning phases or record controller turn-exit evidence. Invalid or stale context produces a blocker, never a fallback to ordinary controller work.
+
+The controller's bounded Stop guard remains active for the controller. Readonly observation and help do not grant exit evidence:
+
+```bash
+python3 .trellis/scripts/task.py turn show
+python3 .trellis/scripts/task.py turn record --help
+```
+
+A real `turn record` still requires its exact hook-issued invocation. Use one direct Python command from the project root; do not combine a write with another shell operation. A helper answer or a passing local test is not task completion.
+
+## Accept source and close the right resource
+
+Review the exact candidate revision, input consumption, every source commit, net diff, checks and remaining work. Apply the target-mode acceptance above, then use native reconciliation with the exact acceptance reference. A root repository's submodule gitlink is accepted separately from component source.
+
+| Observation or action                          | What it establishes                                                                            |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Turn finished / agent idle                     | That turn is not actively running; not source acceptance or proof that background work stopped |
+| Cancel / interrupt                             | A stop request and its observed outcome; not automatic queue withdrawal or runtime closure     |
+| Verified runtime closure                       | No active turn, owned queue or background writer remains under the checked native contract     |
+| Archive                                        | Changes history visibility; not a substitute for closing a writer                              |
+| `retained`                                     | Source and evidence are preserved; the result has not been accepted                            |
+| Owner acceptance and integrated reconciliation | The exact result is accepted and the required resource/claim closure is established            |
+
+Normal reconciliation closes the provider runtime while preserving nonarchived history. Unknown create/send outcomes are inspected and reconciled by their saved identity, never probed by resending. Stop only owned input/background work; do not delete history, clear another agent's queue or infer closure from process absence.
+
+## Update and validate the actual Hook path
+
+Use the owner-managed component upgrade, then native `trellis update` for project assets. Resolve modified-file and ownership conflicts through that update rather than copying installed files. Codex project trust and the exact changed Hooks must remain valid; an explicit untrusted project or disabled global Hooks is not overridden automatically.
+
+For acceptance, distinguish a trusted Hook inventory from actual Hook execution. Test a target with its own enabled Hooks, verify delegated context appears, and verify no controller task/turn state is created. Provider tests without Hooks and manually supplied Hook JSON are useful for different questions, but cannot establish that runtime path.

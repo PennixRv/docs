@@ -1,0 +1,26 @@
+---
+title: 'v0.7.2-beta.31'
+description: 'Route delegated Hooks correctly, keep tasks at the controller, and close complex withdrawals safely.'
+---
+
+## Keep task control in one project
+
+Parent and child tasks stay in the controller project's ledger; packages bind their exact source targets. Existing submodules do not need another Trellis initialization, task ledger or trust change. Directory results are accepted at the approved branch's exact commit; only worktree results need the owner's actual merge or fast-forward.
+
+The [Paseo delegation guide](/beta/guides/paseo-delegation) now covers target choice, sustained input, one-shot execution, source acceptance, cancellation, runtime closure and recovery in English and Chinese. It distinguishes source ownership from task control rather than turning every component into another workflow controller.
+
+## Route Hooks by validated actor
+
+Controller turn guarding and shell tickets now validate Paseo node context before handling controller state. Workflow injection resolves the stable Agent locator through the same native validator instead of expecting execution fields on the locator itself. A valid node returns package candidates; missing, stale or revoked context cannot fall back to ordinary controller work.
+
+The controller keeps its bounded exit guard. Readonly `turn show` and help do not need a write ticket and do not emit an allow decision; ordinary tool permissions still apply. Real `turn record` retains its exact invocation, identity, expiry and replay checks.
+
+## Keep creation and cancellation proportional
+
+Task creation points to the current phase, actual artifacts and implementation authorization, rather than requiring fixed `design.md`/`implement.md` filenames.
+
+A user-confirmed complex-task withdrawal no longer fails on implementation omission evidence that does not apply to cancellation. Accepted-artifact checks, cancellation review and resource-closeout checks remain in place.
+
+## Update project assets
+
+CLI, core and the optional adapter share this beta version. Preview and apply the native project update, resolving managed-file conflicts and exact Hook trust through their owners. No persisted delegation-format or task-data migration is required for this patch.
