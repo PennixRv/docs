@@ -1,0 +1,27 @@
+---
+title: 'v0.7.2-beta.34'
+description: '读取准备阻断，并通过现有受控委派输入补充前置信息。'
+---
+
+## 展示准备阶段的阻断
+
+`delegate-wait` 和 `delegate-inspect` 展示委派 Agent 当前准备输入的 `blocked` 报告。准备阻断不冒充实施结果，较早输入的阻断也不会代替后续输入的结果。
+
+## 补充准备信息，不授实施写权
+
+首次实施输入前，主控可沿用现有命令：
+
+```bash
+python3 .trellis/scripts/task.py delegate-followup CHILD \
+  --instructions-ref clarification.md
+```
+
+该命令保存新的冻结准备输入及消息身份，Agent 保持准备许可，原输入和报告保留。最新准备输入必须真实消费并通过就绪检查后，才能进入 execute；旧 ready 不能跳过仍在排队的补充或未满足的前置。
+
+进入实施后，followup 保持原业务续接行为。Agent 忙碌时仍使用原生队列，实际批次消费由公开 timeline 核验。
+
+## 保留既有安全边界
+
+准备续接仍要求有效授权、准确源码基线与干净工作树、匹配的运行身份，以及已知且未被污染的投递。它不重发未知消息、不复活取消的 attempt，也不授予节点主控 Task 命令权限。
+
+CLI、core 和可选 adapter 使用同一版本。通过 owner 管理入口升级，再用原生项目更新取得修正脚本和主控指引；无需任务数据或委派格式迁移。完整接受与恢复流程见 [委派指南](/zh/beta/guides/paseo-delegation)。

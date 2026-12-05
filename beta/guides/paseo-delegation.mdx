@@ -50,6 +50,8 @@ python3 .trellis/scripts/task.py delegate-followup CHILD \
 
 The file is child-task-relative. Busy agents receive native queued input, not a default steer or interruption. Every input keeps its message identity and frozen context. Results identify the inputs actually consumed, including when several queued inputs share a native turn. A no-op still needs its own current result; an old HEAD or an idle agent does not prove that a follow-up ran.
 
+Before the first implementation input, use this same command to clarify a preparation blocker or supply an approved read-only reference. The controller freezes a new preparation input without granting source-write permission or resending the original message. `delegate-wait` and `delegate-inspect` show preparation `blocked` reports. The newest preparation input must be consumed and its `ready` must have no missing requirements before execution; an older ready does not bypass a queued clarification. Unknown delivery, changed authority or source identity still requires reconciliation. Nodes do not gain access to controller Task commands.
+
 A new scope needs a separately approved package. After normal acceptance and runtime closure, the controller may explicitly bind a new same-checkout package with `--reuse-task OLD_CHILD` when the agent's configuration and stable locator match. This preserves context, not old authority. Canceled agents with unconsumed or unknown input are quarantined and cannot be reused.
 
 One-shot implementation and a later review can use separate packages or a permitted follow-up according to their scope. There is no requirement to keep an agent alive indefinitely.

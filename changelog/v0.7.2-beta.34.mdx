@@ -1,0 +1,27 @@
+---
+title: 'v0.7.2-beta.34'
+description: 'Read preparation blockers and clarify prerequisites through the existing controlled delegation input.'
+---
+
+## See preparation blockers
+
+`delegate-wait` and `delegate-inspect` show a delegated agent's current preparation `blocked` report. A preparation blocker does not become an implementation result, and an earlier blocker does not replace a later input's result.
+
+## Clarify without granting implementation
+
+Before the first implementation input, the controller can use the existing command:
+
+```bash
+python3 .trellis/scripts/task.py delegate-followup CHILD \
+  --instructions-ref clarification.md
+```
+
+It freezes a new preparation input with its own message identity. The agent retains preparation-only permission; the original input and report remain intact. The newest preparation input must be consumed and ready before execute. An older ready cannot skip a queued clarification or missing prerequisite.
+
+After implementation starts, followup keeps its existing business-input behavior. Busy agents still receive native queued input, with actual batch consumption checked through the public timeline.
+
+## Preserve the original boundaries
+
+Preparation clarification requires current authority, the exact source base and clean checkout, matching runtime identity and known, uncontaminated delivery. It does not replay unknown sends, revive canceled attempts or grant nodes access to controller Task commands.
+
+CLI, core and the optional adapter share this version. Use the owner-managed upgrade, then native project update for the corrected scripts and controller guidance. No task-data or delegation-format migration is required. See the [delegation guide](/beta/guides/paseo-delegation) for the full acceptance and recovery path.
