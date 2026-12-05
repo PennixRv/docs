@@ -1,0 +1,14 @@
+---
+title: 'v0.7.2-beta.32'
+description: 'Correct withdrawal guidance without changing the native cancellation contract.'
+---
+
+## Keep requirements first when withdrawing
+
+The delivery-review Skill's cancellation diagram previously suggested a delivery-only route, which the native CLI correctly rejects. The diagram and its prose now preserve the requirements phase at the start and move the current phase to delivery review. Existing acceptance remains; unfinished requirements are not falsely marked accepted.
+
+The English and Chinese [Paseo delegation guides](/beta/guides/paseo-delegation) explain this distinction alongside source and runtime closure.
+
+## Update generated Skills
+
+This patch changes guidance and its regression assertion, not runtime authorization, cancellation rules, task data or delegation formats. CLI, core and the optional adapter keep the shared beta version. Use the owner-managed upgrade and native project update so configured platforms receive the corrected Skill.

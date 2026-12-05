@@ -84,6 +84,8 @@ Review the exact candidate revision, input consumption, every source commit, net
 
 Normal reconciliation closes the provider runtime while preserving nonarchived history. Unknown create/send outcomes are inspected and reconciled by their saved identity, never probed by resending. Stop only owned input/background work; do not delete history, clear another agent's queue or infer closure from process absence.
 
+Task cancellation is a separate controller action. A withdrawal route still starts with the requirements phase and moves the current phase to delivery review; it is not a delivery-only route. Preserve existing acceptance without inventing acceptance for unfinished requirements. Complete native cancellation review and resource closure before `task.py cancel`.
+
 ## Update and validate the actual Hook path
 
 Use the owner-managed component upgrade, then native `trellis update` for project assets. Resolve modified-file and ownership conflicts through that update rather than copying installed files. Codex project trust and the exact changed Hooks must remain valid; an explicit untrusted project or disabled global Hooks is not overridden automatically.
