@@ -73,6 +73,8 @@ A real `turn record` still requires its exact hook-issued invocation. Use one di
 
 Review the exact candidate revision, input consumption, every source commit, net diff, checks and remaining work. Apply the target-mode acceptance above, then use native reconciliation with the exact acceptance reference. A root repository's submodule gitlink is accepted separately from component source.
 
+Integration checks use the exact branch ref, such as `refs/heads/v0.7.1`, even when a tag has the same name. A tag cannot stand in for the integration branch, and an unmerged result still fails.
+
 | Observation or action                          | What it establishes                                                                            |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Turn finished / agent idle                     | That turn is not actively running; not source acceptance or proof that background work stopped |
@@ -83,6 +85,8 @@ Review the exact candidate revision, input consumption, every source commit, net
 | Owner acceptance and integrated reconciliation | The exact result is accepted and the required resource/claim closure is established            |
 
 Normal reconciliation closes the provider runtime while preserving nonarchived history. Unknown create/send outcomes are inspected and reconciled by their saved identity, never probed by resending. Stop only owned input/background work; do not delete history, clear another agent's queue or infer closure from process absence.
+
+Keep precisely mapped reports from a closed retained attempt when a later package accepts the source. Their presence does not dirty otherwise accepted source, but does not prove that the old result was accepted or that a new input ran. Unmapped files, altered accepted results and unresolved writers still block acceptance. Release staging excludes `.trellis-delegation/`; do not remove its evidence to prepare a release.
 
 Task cancellation is a separate controller action. A withdrawal route still starts with the requirements phase and moves the current phase to delivery review; it is not a delivery-only route. Preserve existing acceptance without inventing acceptance for unfinished requirements. Complete native cancellation review and resource closure before `task.py cancel`.
 

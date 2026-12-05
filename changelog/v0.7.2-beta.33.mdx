@@ -1,0 +1,20 @@
+---
+title: 'v0.7.2-beta.33'
+description: 'Verify reviewed report content, resolve frozen batches precisely, and accept delegated source against the exact branch.'
+---
+
+## Read the report that was accepted
+
+Teamwork binds review to the actual report bytes and preserves that identity during historical reads and reconciliation. Missing or changed content is a semantic failure, including in JSON output. Frozen batches resolve their exact session and project bucket; ambiguous copies do not silently become pending. Streamed UTF-8 input retains characters across buffer boundaries.
+
+## Accept the exact integration branch
+
+Delegated source acceptance and owner takeover use the fully qualified integration branch. A same-named old tag cannot reject a result already on that branch, or accept one that is only reachable from the tag.
+
+The native source-clean check and root consumers share exact report mapping validation. Closed retained reports can remain alongside later accepted work without inventing delivery or acceptance for the old attempt. Runtime closure, input consumption and owner acceptance remain separate requirements.
+
+## Keep runtime reports out of releases
+
+Release staging excludes `.trellis-delegation/` as well as task records and the documentation submodule. The pre-staged guard checks from the repository root. Commit approved source separately and preserve local reports.
+
+CLI, core and the optional Paseo adapter share this beta version. Use the owner-managed upgrade and native project update to receive the corrected scripts. See the [Paseo delegation guide](/beta/guides/paseo-delegation) for acceptance and recovery boundaries.
