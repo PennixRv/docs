@@ -1,0 +1,20 @@
+---
+title: 'v0.7.2-beta.35'
+description: 'Complete normal delegation reconciliation while retaining recovered blockers as history.'
+---
+
+## Reconcile after a recovered blocker
+
+A delegated agent may report a real preparation blocker, receive a controlled clarification, become ready and complete implementation. Normal reconciliation now accepts that earlier validated `blocked` report as the evidence for its historical input batch. Business blockers resolved through a later authorized followup use the same path.
+
+The controller no longer requires replacing those historical reports with `ready` or `result`. Their exact input identities and native consumption remain checked, and business HEAD ancestry remains required.
+
+## Keep current acceptance strict
+
+The newest preparation must still have a consumed `ready` with no missing prerequisites. The current business input must supply a valid result with no remaining work. Missing historical reports, wrong identities, unknown or contaminated consumption, and unresolved current blockers still prevent integration.
+
+The regression now exercises public reconciliation through exact owner acceptance and native runtime closure, including both preparation and business blocked history.
+
+## Update the controller
+
+CLI, core and the optional adapter share this version. Upgrade through the owner-managed component route, then run native project update for the corrected reconciliation script and controller guidance. No task-data or delegation-format migration is required. Keep existing reports and use the [delegation guide](/beta/guides/paseo-delegation) for normal acceptance and recovery.
