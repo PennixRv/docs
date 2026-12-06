@@ -54,6 +54,8 @@ python3 .trellis/scripts/task.py delegate-followup CHILD \
 
 新范围需要另一个独立批准包。正常接受并关闭运行态后，主控可在 checkout、配置及稳定 locator 匹配时，显式以 `--reuse-task OLD_CHILD` 绑定新包。复用的是语境，不是旧授权。取消时存在未消费或未知输入的 Agent 会被隔离，不能复用。
 
+同一子任务经明确重开、重新授权后，也可用自己的任务名执行 `--reuse-task`。绑定先把已接受前序保存到准确 retired 记录，再写新 current；start 从该冻结来源读取。失败或未接受的当前包不能任意选择历史 Agent；应沿原生核销保全，不手改 record 或 locator。
+
 一次性实施与后续复查按范围使用独立包或允许的 followup，不要求 Agent 永远保持存活。
 
 ## 主控与节点的 Hooks 各司其职

@@ -1,0 +1,22 @@
+---
+title: 'v0.7.2-beta.36'
+description: '归属记录丢失时保留任务围栏，同一任务重新绑定后准确复用已接受的 Agent。'
+---
+
+## 归属记录丢失时继续保护任务
+
+原生任务转移现在先写入独立的最小任务身份 witness，再更新 ownership。ownership 文件或目录丢失、但 witness 仍在时，状态查询和普通任务写入都受控拒绝，不再将其当作从未移交。
+
+保留 witness，从已核验的原生证据或备份恢复原 ownership；错误会给出两个准确路径。正常 release 在恢复并核验源指针后移除二者，原生任务迁移和终态清理也共同处理。没有 witness 的既有 ownership 仍可读取，下一次原生写入时补建；二者同时丢失不能凭空推断恢复。
+
+交接包验证与源会话转出分别核验。正常顺序仍是 quiesce、seal、retire、claim、consume，每步核准确任务、包及代次；sealed 包不授予普通目标 claim。
+
+## 重开任务后复用同一 Agent
+
+正常 owner 接受并原生关闭后，明确重开、重新取得有效合同和实施授权的子任务，可用自己的任务名执行 `--reuse-task`。绑定先将准确已接受前序固定到现有 retired 记录，再替换 current；start 从该冻结来源核验并复用同一 Agent／workspace，重新准备。
+
+来源缺失或被改、配置变化、retained／quarantined Agent 和已被复用的旧包仍拒绝。这不是历史 Agent 选择器，也不恢复旧授权；完整操作见 [委派指南](/zh/beta/guides/paseo-delegation)。
+
+## 更新原生主控资产
+
+CLI、core 与可选 adapter 同版本发布。通过组件 owner 升级后，使用原生项目更新取得脚本和指引。既有任务与交接历史保留，无需绑定或候选格式迁移。

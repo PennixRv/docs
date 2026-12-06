@@ -1,0 +1,22 @@
+---
+title: 'v0.7.2-beta.36'
+description: 'Preserve task ownership fences and reuse an accepted agent after rebinding the same task.'
+---
+
+## Keep ownership fenced when its record is lost
+
+Native task transfer now writes a small, independent task-identity witness before updating ownership. If the ownership file or its directory disappears while that witness remains, status and ordinary task writes are withheld instead of treating the task as never transferred.
+
+Keep the witness and restore the original ownership record from verified native evidence or backup. The error identifies both paths. Normal release removes both after restoring the source pointer; native relocation and terminal cleanup handle them together. Existing ownership without a witness remains readable and gains one on its next native write. Losing both records cannot be inferred from absence alone.
+
+Package validation is separate from source retirement. The normal transfer remains quiesce, seal, retire, claim and consume, with exact task, package and generation checks. A sealed package does not grant an ordinary target claim.
+
+## Reuse an agent after reopening its task
+
+After normal owner acceptance and native closure, an explicitly reopened and reauthorized child can use `--reuse-task` with its own task name. Binding pins the accepted predecessor to its existing retired record before replacing the current binding. Start validates that exact predecessor and reuses the same agent and workspace with a new preparation input.
+
+Missing or modified source records, changed configuration, retained or quarantined agents, and already-reused packages remain rejected. This does not add a historical-agent selector or restore old authority. See the [delegation guide](/beta/guides/paseo-delegation).
+
+## Update the native controller
+
+CLI, core and the optional adapter share this version. Upgrade through the component owner, then use native project update for the shipped scripts and guidance. Existing task and handoff history stays intact; no binding or candidate-format migration is required.

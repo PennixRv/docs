@@ -54,6 +54,8 @@ Before the first implementation input, use this same command to clarify a prepar
 
 A new scope needs a separately approved package. After normal acceptance and runtime closure, the controller may explicitly bind a new same-checkout package with `--reuse-task OLD_CHILD` when the agent's configuration and stable locator match. This preserves context, not old authority. Canceled agents with unconsumed or unknown input are quarantined and cannot be reused.
 
+The same child can also be explicitly reopened, reauthorized and rebound with `--reuse-task` naming itself. Binding preserves the accepted predecessor in its exact retired record before writing the new current binding; start reads that frozen source. A failed or unaccepted current package cannot select an arbitrary historical agent. Preserve it through native reconciliation rather than editing the record or locator.
+
 One-shot implementation and a later review can use separate packages or a permitted follow-up according to their scope. There is no requirement to keep an agent alive indefinitely.
 
 ## Keep controller and node Hooks separate
