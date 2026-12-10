@@ -60,6 +60,12 @@ Every attempt's report and worklog remains until explicit native cleanup.
 assignment. Capacity counts the actual assignments and other batches' durable
 reservations. A settled receipt can be read without acquiring capacity again.
 
+Archiving a task keeps its reports and worklogs available for review. Only
+`ALL_ACCEPTED` or `SETTLED_WITH_FAILURE` may be considered for cleanup;
+evidence awaiting review is protected. If an archived reference cannot be
+resolved to exactly one task, keep the evidence and resolve the reference
+before trying cleanup again.
+
 After coordinator loss, preview `teamwork reconcile PLAN --task TASK_DIR`.
 Execution with `--execute --reason TEXT` requires associated process-exit
 evidence; a dead coordinator alone does not prove provider termination.
@@ -83,6 +89,11 @@ coordinator keeps the guard until native reconciliation proves settlement.
 From `0.7.2-beta.12`, use `trellis teamwork reconcile PLAN --task TASK_DIR --wait 30` when the original batch handle is unavailable. A 1–60 second observation budget does not extend execution. The read-only result binds the same session, batch, plan hash and deadline: `pending` allows another observation; `settled` includes the verified receipt and batch result; `reconciliation_required` or `blocked` identifies the recovery/proof still needed. Reports remain subject to main-agent review.
 
 Observation does not redispatch, acquire execution capacity, write events or clear the guard. If the host yields the observation, continue its own handle; if that handle is lost too, repeat observation. Original handle continuation remains the normal path. The guard supplies safe plan/task locators when available; older records require explicit original inputs. A verified absent reservation owner permits a read-only reconciliation preview from RUNNING, while explicit execute performs the recovery transition and still requires provider-exit proof. `--wait` is mutually exclusive with disposition options.
+
+If a Teamwork message send started before an interruption but no delivery
+cursor was saved, recovery leaves its outcome unknown instead of sending the
+same input again. Check the recipient's turn before sending a replacement.
+Queued input is not proof that the previous turn stopped.
 
 ## Providers and validation limits
 

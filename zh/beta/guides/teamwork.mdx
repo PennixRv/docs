@@ -57,6 +57,8 @@ schema-2 内容报告包含 `schema_version: 2`、`status`、`answer`、非空 `
 
 每次尝试的 report/worklog 保留到显式原生清理。`batch --json` 同时提供全尝试索引和每项最终报告；容量按实际成员与其他批次的持久预留计算，终态读取不重新申请容量。
 
+任务归档后，报告和工作日志仍可审阅。只有 `ALL_ACCEPTED` 或 `SETTLED_WITH_FAILURE` 状态的批次才可进入清理评估，待审证据受保护。如果归档引用不能唯一定位任务，保留证据，核实引用后再尝试清理。
+
 协调器失联后，先运行 `teamwork reconcile PLAN --task TASK_DIR` 预览，再在退出证据充分时使用 `--execute --reason TEXT` 核销。协调器停止本身不能证明 provider 已退出；已接受项保持接受。需要重试时，通过 `teamwork retry PLAN --task TASK_DIR --output NEW_PLAN --batch NEW_ID --assignments FAILED_IDS --deadline ISO_TIME --approval-ref APPROVAL` 为明确授权的失败项构造关联轮次，保留冻结输入与原计划身份，不改写原终态。证据清理先用 `cleanup-artifacts PLAN --task TASK_DIR` 预览，核对后以 `--confirm DIGEST` 确认同一清单。
 
 调度和监控由 CLI 控制。宿主提前返回时，主代理静默续接原句柄，不重复播报、查询状态或新开批次。Codex 安装 CLI 等待投影和宿主支持范围内的 PreToolUse 护栏；它不能阻止模型唤醒、普通发言或宿主未提供 Hook 的工具，这些仍受 Skill 义务约束。失联现场保留护栏，直到原生核销证明结算完成。
@@ -66,6 +68,8 @@ schema-2 内容报告包含 `schema_version: 2`、`status`、`answer`、非空 `
 从 `0.7.2-beta.12` 起，原 batch 句柄不可用时使用 `trellis teamwork reconcile PLAN --task TASK_DIR --wait 30`。单次观察预算为 1–60 秒，不延长执行；只读结果绑定同一 session、batch、planHash 和 deadline。`pending` 允许再次观察，`settled` 包含经校验的持久回执和 batch 结果，`reconciliation_required` 或 `blocked` 说明仍需恢复或补足的证明。报告仍由主 Agent 审查。
 
 观察不重复派发、不申请执行容量、不写事件，也不清除护栏。宿主让观察调用提前返回时，续接该观察自己的句柄；该句柄再次丢失时可重新观察。正常路径仍优先续接原句柄。护栏在定位信息可用时提供安全的 plan／task 路径，旧记录需要显式提供原输入。确认原 reservation owner 已不存在后，可从 RUNNING 只读预览 reconciliation；只有显式 execute 才执行恢复转换，且仍要求 provider 退出证明。`--wait` 与处置选项互斥。
+
+如果 Teamwork 已开始发送消息，但中断前未持久化投递游标，恢复时会保留结果未知的状态，不会重发同一输入。补发前先核对收件方的轮次。输入已排队，不代表上一轮已经停止。
 
 ## Provider 与验证边界
 
