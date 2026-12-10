@@ -1,0 +1,22 @@
+---
+title: 'v0.7.2-beta.38'
+description: 'Keep project scopes, update reviews, and Teamwork recovery intact.'
+---
+
+## Work from the right project
+
+Memory resolves directory aliases and keeps similarly named neighboring paths separate. Teamwork checks the project recorded by each session, even when historical sessions share a storage folder. An explicit project directory no longer selects a global session with the same name.
+
+## Review updates before Trellis writes
+
+Review the native update or uninstall plan before applying it. A declined plan leaves the project unchanged. Trellis distinguishes an absent active-task pointer from damaged pointer data and reports mixed `AGENTS.md` conflicts rather than overwriting user content.
+
+## Keep evidence available through recovery
+
+Teamwork can read bounded journal pages and resume known delivery without resending inputs whose outcome is unknown. Archiving preserves reports and worklogs. The cleanup preview excludes evidence that is still needed or cannot be associated with a unique archived task.
+
+Update the CLI, Core and Paseo adapter through their owner, then run the native project update to refresh the generated scripts.
+
+## Refresh guidance without changing an approved task
+
+Phase context and prompt hooks show the selected workflow source and its content revision. Text updates do not change an accepted task contract. If the work itself needs to change, use `task.py phase return` with `contract_change` and review the revised contract before implementing it. OMP points to the task files when its injection budget cannot fit the task context.
