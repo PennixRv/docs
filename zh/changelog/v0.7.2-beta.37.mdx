@@ -1,0 +1,12 @@
+---
+title: 'v0.7.2-beta.37'
+description: '源会话转出后现场发生变化时，可在核对当前任务与工作树后接管交接。'
+---
+
+## 核对变更后的现场，再接管已转出的任务
+
+源会话转出后，如果任务归属为 `ready`、尚无目标会话且工作区发生了变化，先用 `transfer status --include-current` 核对任务和工作树。确认当前投影后，将其准确摘要传给 `transfer claim --expected-continuity-digest`，并提供原交接包身份与当前代次。
+
+Trellis 仍核对原路线和用户授权，保留来源摘要，并单独记录目标已核对的变化。目标执行 `consume` 之前，普通任务写入仍受归属保护。
+
+通过组件维护入口升级 CLI、core 和 adapter，再用原生项目更新刷新随包脚本。

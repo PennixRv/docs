@@ -1,0 +1,12 @@
+---
+title: 'v0.7.2-beta.37'
+description: 'Resume a retired handoff after reviewing the current checkout and task projection.'
+---
+
+## Claim a retired handoff after the workspace changes
+
+If a transfer is `ready`, has no target, and the workspace changed after source retirement, review the task and checkout with `transfer status --include-current`. Pass the exact reviewed digest to `transfer claim --expected-continuity-digest` along with the original package and current generation.
+
+Trellis still checks the original route and user authorization. It preserves the source digest and records a changed digest separately for the target. Until the target runs `consume`, the task remains fenced against ordinary writes.
+
+Update the CLI, core, and adapter through their owner, then run native project update to refresh the shipped scripts.
