@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.40'
+description: 'Verify closed Paseo 0.20.3 sessions before archive.'
+---
+
+The Paseo adapter recognizes a closed, nonarchived snapshot without a background work summary on Paseo 0.20.3. This lets Trellis verify the closed Agent even when the live inventory endpoint no longer exists. A nonempty summary still requires native verification; an inventory error on another version does not mean there is no work.
+
+Use this build for the delegation view and Teamwork cleanup checks from beta.39.
