@@ -1,0 +1,6 @@
+---
+title: 'v0.7.2-beta.41'
+description: '将逐轮工作流提示传给 Copilot CLI。'
+---
+
+Trellis 的 `userPromptSubmitted` Hook 现在按 Copilot CLI 的原生格式返回顶层 `additionalContext`。仓库 Hook 已受信任时，工作流提示会进入当前轮次。其他平台保持现有输出格式。
