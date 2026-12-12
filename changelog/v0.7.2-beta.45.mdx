@@ -1,0 +1,13 @@
+---
+title: 'v0.7.2-beta.45'
+description: 'Reuse established project context on start and resume.'
+---
+
+## Bug Fixes
+
+- Startup and resume reuse the known task, phase route, and package scope. They reload only the context that is missing or affected by a change.
+- The current phase instructions and applicable project specs are still required. No task state or approval is changed by startup or resume.
+
+## Upgrade
+
+Install the CLI, core, and any installed Paseo adapter at the same version. Run `trellis update` to refresh managed project assets.
