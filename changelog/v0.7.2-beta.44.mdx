@@ -1,0 +1,16 @@
+---
+title: 'v0.7.2-beta.44'
+description: 'Verify review answers, dependency evidence, and Teamwork task ownership.'
+---
+
+## Bug Fixes
+
+- Reviewed designs that opt into an approval guard require the real answer for the current candidate. Ordinary questions still use the host's question tool directly.
+- Implementation, rework, and delegation recheck task-bound dependency evidence before proceeding.
+- Teamwork keeps a task directory in place until the active batch is settled and its report is reviewed. A slow worker launch no longer holds back other available slots.
+- Codex Teamwork workers keep native recursive delegation disabled when resuming as well as on their first launch.
+- npm publication checks fetch fresh metadata for all three packages before reporting that the channel is ready.
+
+## Upgrade
+
+Install the CLI, core, and any installed Paseo adapter at the same version. Run `trellis update` to refresh managed project assets.
