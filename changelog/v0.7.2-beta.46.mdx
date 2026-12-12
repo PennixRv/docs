@@ -1,0 +1,13 @@
+---
+title: 'v0.7.2-beta.46'
+description: 'Recheck delegated evidence and read selected workflow guidance once.'
+---
+
+## Bug Fixes
+
+- Delegated work rechecks task-bound evidence for the child as well as the controller. Replacing or removing evidence does not revoke a still-valid implementation contract.
+- Phase lookup and prompt injection each validate and use the same workflow text. They no longer read the selected file twice in one invocation.
+
+## Upgrade
+
+Install the CLI, core, and any installed Paseo adapter at the same version. Run `trellis update` to refresh managed project assets.
