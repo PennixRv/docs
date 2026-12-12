@@ -37,24 +37,17 @@ workflow-state block 和平台 marker。它不会修改或删除全局
 
 ## 把 workflow 变体保存到项目库
 
-列出内置、marketplace 和已保存的 workflow：
+查看内置来源提供的工作流：
 
 ```bash
 trellis workflow --list
 ```
 
-保存一个变体：
-
-```bash
-trellis workflow --save tdd
-trellis workflow --save channel-driven-subagent-dispatch
-```
-
-需要时可以指定另一个 marketplace source：
+如需使用选定的外部工作流，请显式指定来源：
 
 ```bash
 trellis workflow \
-  --marketplace owner/repository \
+  --workflow-source gh:myorg/myrepo/workflows \
   --save my-workflow
 ```
 
@@ -62,8 +55,7 @@ trellis workflow \
 
 ```text
 .trellis/workflows/
-├── tdd.md
-├── channel-driven-subagent-dispatch.md
+├── review-first.md
 └── my-workflow.md
 ```
 
@@ -78,13 +70,13 @@ trellis workflow \
 python3 ./.trellis/scripts/task.py create \
   "Add checkout validation" \
   --description "Validate checkout inputs before an order is submitted." \
-  --workflow tdd
+  --workflow review-first
 ```
 
 修改 active task 的选择：
 
 ```bash
-python3 ./.trellis/scripts/task.py workflow tdd
+python3 ./.trellis/scripts/task.py workflow review-first
 ```
 
 清除任务 pin，重新使用默认解析链：
@@ -97,12 +89,11 @@ python3 ./.trellis/scripts/task.py workflow --clear
 
 ```json
 {
-  "workflow": "tdd"
+  "workflow": "review-first"
 }
 ```
 
-只有 `.trellis/workflows/tdd.md` 存在时，任务 pin 才能命中。文件缺失或 id
-无效时会打印警告，然后继续查找下一层默认值。
+这项任务选择需要 `.trellis/workflows/review-first.md`。如果文件缺失或不符合要求，Trellis 会报告错误，不加载其他工作流。
 
 ## 配置个人和团队默认值
 
@@ -119,7 +110,7 @@ python3 ./.trellis/scripts/task.py workflow --clear
 
 ```yaml
 # .trellis/config.yaml
-default_workflow: tdd
+default_workflow: review-first
 ```
 
 设置个人覆盖：
@@ -127,14 +118,12 @@ default_workflow: tdd
 ```ini
 # .trellis/.developer
 name=alice
-workflow=native
+workflow=my-workflow
 ```
 
-个人文件被 gitignore，因此某个开发者可以偏好 `native`，而团队默认值仍然是
-`tdd`。显式的任务 pin 优先级仍然高于这两层。
+Git 不跟踪个人配置文件。开发者可以选用已保存的 `my-workflow`，团队默认仍用 `review-first`。任务级选择的优先级高于这两层。
 
-某一层未设置、id 无效或文件缺失时，解析会继续向下。如果所有可选层都未命中，
-行为与直接读取 `.trellis/workflow.md` 完全一致。
+Trellis 只跳过未设置的层级。已选工作流缺失或无效时，请恢复文件或修改选项。各层均未设置时，Trellis 读取 `.trellis/workflow.md`。
 
 ## 运行时会改变什么
 
@@ -143,7 +132,6 @@ workflow=native
 - SessionStart 显示的 Phase Index
 - 每轮 `[workflow-state:*]` breadcrumb
 - `get_context.py --mode phase` 返回的 phase 和 step 细节
-- Codex inline / sub-agent dispatch 指引
 
 所有消费方复用同一个 resolver，因此修改任务 pin 后，下一次 workflow 查询就会
 生效，不需要为切换新增 hook。
@@ -172,8 +160,7 @@ Workflow id 必须匹配 `[A-Za-z0-9_-]+`，确保所有 id 都只能落在
 - OpenCode 的每轮 breadcrumb 支持动态选择，但 SessionStart 摘要仍读取全局
   workflow。
 - Snow 的 SessionStart 和每轮消息上下文仍读取全局 workflow。
-- 保存的 marketplace workflow 是本地副本，不会自动更新；需要时用
-  `--force` 再保存一次。
+- 已保存的外部工作流是本地副本。要刷新副本，请再次指定同一来源，并使用 `--force`。
 
 ## 相关页面
 

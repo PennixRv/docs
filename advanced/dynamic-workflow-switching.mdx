@@ -40,24 +40,17 @@ never changes or removes the global `.trellis/workflow.md`.
 
 ## Save workflow variants to the project library
 
-List bundled, marketplace, and already-saved workflows:
+List the workflows available from the bundled source:
 
 ```bash
 trellis workflow --list
 ```
 
-Save a variant:
-
-```bash
-trellis workflow --save tdd
-trellis workflow --save channel-driven-subagent-dispatch
-```
-
-Use another marketplace source when needed:
+For an external workflow you chose to use, provide its source explicitly:
 
 ```bash
 trellis workflow \
-  --marketplace owner/repository \
+  --workflow-source gh:myorg/myrepo/workflows \
   --save my-workflow
 ```
 
@@ -65,8 +58,7 @@ The result is a user-managed file:
 
 ```text
 .trellis/workflows/
-├── tdd.md
-├── channel-driven-subagent-dispatch.md
+├── review-first.md
 └── my-workflow.md
 ```
 
@@ -82,13 +74,13 @@ Choose the workflow when creating a task:
 python3 ./.trellis/scripts/task.py create \
   "Add checkout validation" \
   --description "Validate checkout inputs before an order is submitted." \
-  --workflow tdd
+  --workflow review-first
 ```
 
 Change the active task's selection:
 
 ```bash
-python3 ./.trellis/scripts/task.py workflow tdd
+python3 ./.trellis/scripts/task.py workflow review-first
 ```
 
 Clear the task pin and return to the default chain:
@@ -101,12 +93,12 @@ The selected id is stored in `task.json`:
 
 ```json
 {
-  "workflow": "tdd"
+  "workflow": "review-first"
 }
 ```
 
-The task pin only works when `.trellis/workflows/tdd.md` exists. A missing or
-invalid variant prints a warning and falls through to the next default.
+The task selection requires `.trellis/workflows/review-first.md`. Trellis
+reports a missing or rejected selection without loading a different workflow.
 
 ## Configure personal and team defaults
 
@@ -123,7 +115,7 @@ Set a team default:
 
 ```yaml
 # .trellis/config.yaml
-default_workflow: tdd
+default_workflow: review-first
 ```
 
 Set a personal override:
@@ -131,15 +123,16 @@ Set a personal override:
 ```ini
 # .trellis/.developer
 name=alice
-workflow=native
+workflow=my-workflow
 ```
 
-The personal file is gitignored, so one developer can prefer `native` while
-the team default remains `tdd`. An explicit task pin still wins over both.
+The personal file is gitignored, so one developer can prefer the saved
+`my-workflow` while the team default remains `review-first`. An explicit
+task selection still wins over both.
 
-When a layer is unset, invalid, or points to a missing file, resolution
-continues downward. If none of the optional layers apply, behavior is
-identical to reading `.trellis/workflow.md` directly.
+Resolution skips unset layers. If a configured workflow is missing or
+invalid, restore the variant or change the selection. Without any selection,
+Trellis reads `.trellis/workflow.md`.
 
 ## What changes at runtime
 
@@ -148,7 +141,6 @@ The resolved workflow supplies all runtime workflow content:
 - the Phase Index shown at session start
 - the per-turn `[workflow-state:*]` breadcrumb
 - phase and step details returned by `get_context.py --mode phase`
-- Codex inline versus sub-agent dispatch guidance
 
 Consumers share the same resolver, so changing a task pin takes effect on the
 next workflow lookup. No new hook is installed for the switch.
@@ -178,8 +170,8 @@ Workflow ids must match `[A-Za-z0-9_-]+`. This keeps every id inside
 - OpenCode per-turn breadcrumbs honor dynamic selection, but its SessionStart
   summary still reads the global workflow.
 - Snow SessionStart and per-message context still read the global workflow.
-- A saved marketplace workflow is a local copy. It does not update until you
-  save it again with `--force`.
+- A saved external workflow is a local copy. To refresh it, specify the
+  same source again and use `--force`.
 
 ## Related pages
 
