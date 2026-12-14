@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.49'
+description: 'Retire registered Pennix scratch after successful task delivery.'
+---
+
+When a delivery-ready task is archived and its runtime records have cleared, Trellis calls the optional Pennix Lifecycle scratch owner. Only disposable scratch registered to that task is eligible. Cancellation, no-go outcomes and ordinary chat turns do not trigger this cleanup.
+
+Install matching CLI, Core and Paseo adapter versions, then run `trellis update` to refresh managed project assets. The integration is inactive without Pennix Lifecycle 0.3.93 or newer.

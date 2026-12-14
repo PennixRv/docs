@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.49'
+description: '任务成功交付后回收已登记的 Pennix 临时产物。'
+---
+
+任务成功交付、归档且运行记录清除后，Trellis 调用 Pennix Lifecycle，只回收已登记到该任务且可丢弃的临时产物。取消、不实施结论和普通对话回合不触发回收。
+
+将 CLI、Core 和已使用的 Paseo adapter 更新到同一版本，再运行 `trellis update` 刷新受管项目资产。未安装 Pennix Lifecycle 0.3.93 或更新版本时不触发回收。
