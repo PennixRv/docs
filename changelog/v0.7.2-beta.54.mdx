@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.54'
+description: 'Verify delegation closeout retries and distinguish interrupted Teamwork turns.'
+---
+
+- Delegation rechecks the exact native writer and approved source before a pending retirement can release a checkout claim. If that claim was already released, the retry only records completion.
+- Delegation verifies the workspace, checkout, and all binding labels before restoring a reused Agent. The activity view distinguishes pending retirement from setup and message delivery.
+- A Codex turn interrupted during Teamwork no longer produces a successful report signal, even if the turn emitted answer text.
