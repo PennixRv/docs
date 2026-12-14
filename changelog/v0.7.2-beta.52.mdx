@@ -1,0 +1,10 @@
+---
+title: 'v0.7.2-beta.52'
+description: 'Show Teamwork recovery and settlement accurately and tighten delegated closure.'
+---
+
+Teamwork activity v2 shows batches that need recovery without dropping healthy batches in the same session. A finished batch stays visible as settling while its receipt or capacity release is still pending.
+
+Normal delegation closure checks again for an active turn before calling Paseo. A verified withdrawal can be used when retaining an already closed attempt, without closing the Agent again.
+
+Install the matching CLI, Core and Paseo adapter from `beta`, then run `trellis update` in managed projects. The default activity view and stable release channel are unchanged.
