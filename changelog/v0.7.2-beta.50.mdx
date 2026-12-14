@@ -1,0 +1,11 @@
+---
+title: 'v0.7.2-beta.50'
+description: 'Verify closed Paseo attempts and expose separate delegation and Teamwork activity.'
+---
+
+- On Paseo `0.21.3`, Trellis can verify that a closed, nonarchived Agent has no background work when the daemon confirms the inventory capability and omits the summary. A missing or unverified inventory still blocks reconciliation.
+- Teamwork no longer frees a live worker’s capacity after merely requesting a stop. `trellis teamwork wait --json --input-seq <seq>` finds the report for the exact sequence returned by `send`, even when the result was recorded before `wait` began.
+- A new read-only activity projection distinguishes Teamwork reports awaiting review from settled work. The delegation projection includes the exact attempt for each row, so companion plugins can keep past and current attempts separate.
+- When checking archived handoff references before cleanup, Trellis uses the installed `pennix-session-handoff` reference reader. If the reader is missing or cannot verify the archive, Trellis retains the affected material.
+
+Install matching CLI, Core and Paseo adapter versions from the `beta` channel, then run `trellis update` in projects whose managed assets should be refreshed.

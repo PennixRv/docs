@@ -1,0 +1,11 @@
+---
+title: 'v0.7.2-beta.50'
+description: '核验已关闭的 Paseo 委派，并分别提供委派与 Teamwork 状态。'
+---
+
+- Paseo `0.21.3` 确认支持后台清单、且已关闭未归档的 Agent 没有后台工作摘要时，Trellis 可以核实该 Agent 没有后台工作。清单无法核实时，仍保留委派现场，不完成核销。
+- Teamwork 发出停止请求后，进程仍存活时继续占用容量。`trellis teamwork wait --json --input-seq <seq>` 按 `send` 返回的准确输入序号读取报告，即使报告已在调用 `wait` 前写入。
+- Teamwork 的新只读接口区分报告待审与实际结算；委派接口为每条记录提供准确的尝试标识，便于客户端区分历史与当前委派。
+- 清理前核对归档交接引用时，Trellis 调用已安装的 `pennix-session-handoff` 引用读取入口。入口不可用或归档无法核实时，保留相应材料。
+
+从 `beta` 通道安装同一版本的 CLI、Core 和 Paseo adapter，再在需要刷新的项目中运行 `trellis update`。
