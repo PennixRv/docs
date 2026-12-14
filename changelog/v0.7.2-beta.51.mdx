@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.51'
+description: 'Keep Teamwork activity visible until the batch itself is settled.'
+---
+
+`trellis teamwork activity --view-version 2` keeps reporting a batch while it is settling or needs recovery, even if every member has already finished. Once the batch reaches a terminal state, its finished member records remain available without keeping the activity pill on the composer.
+
+The default activity output and the stable release channel are unchanged. Install the matching CLI, Core and Paseo adapter from `beta`.
