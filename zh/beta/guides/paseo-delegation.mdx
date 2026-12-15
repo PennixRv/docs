@@ -1,9 +1,9 @@
 ---
-title: '通过 Paseo 委派实施'
-description: '复用现有 checkout 或独立工作树，在同一 Agent 语境中续接，并由任务 owner 接受准确结果。'
+title: '通过 Paseo 协作实施'
+description: '复用现有检出目录或独立工作树，在同一 Agent 会话中续接，由任务所有者接受准确结果。'
 ---
 
-授权实施包已有明确源码 owner、允许路径和可验证结果时，可以使用 Paseo。主 Agent 提供输入并接受结果，委派 Agent 独立完成实施和检查，不要求用户逐步监督。只读调研或审查使用 [Teamwork](/zh/beta/guides/teamwork)。
+工作包已有实施授权，且明确了源码负责人、允许路径和可验证结果时，可以使用「Paseo 协作」("Paseo Collaboration")。主 Agent 提供工作包并接受结果；「Paseo 协作者」("Paseo Collaborator") 完成实施和检查，不要求用户逐步监督。只读调研或审查使用[「Trellis 团队协作」](/zh/beta/guides/teamwork)。
 
 ## 选择源码目标
 
@@ -90,7 +90,7 @@ python3 .trellis/scripts/task.py turn record --help
 | `retained`                       | 源码与证据已保全，不表示结果接受                           |
 | Owner 接受并完成 integrated 核销 | 准确结果已接受，必要资源／claim 收尾已有证据               |
 
-正常核销关闭 provider runtime，保留未归档历史。未知创建／发送结果按保存的身份观察和对账，不通过重发探测。只停止本方输入和后台工作，不删除历史、清空他人队列或凭进程消失推断关闭。
+普通核销只观察已关闭的 Agent。Agent 只是空闲时，核销保留检出目录的占用并显示准确目标。确需停止该 Agent 时，另行授权 `delegate-interrupt CHILD`；这可能中止上次观察之后到达的新输入。确认关闭后再核销，核对队列、后台工作和 Git 证据。创建或发送结果未知时，按保存的身份核对，不通过重发探测。
 
 后续包接受源码时，保留已关闭 retained attempt 的准确映射报告。这些历史文件不应使已接受源码被误判为脏状态，但也不能证明旧结果已接受或新输入已执行。未知文件、被改动的已接受结果及未决 writer 仍阻止接受。发行暂存排除 `.trellis-delegation/`，不要为准备发行删除这些证据。
 

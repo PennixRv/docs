@@ -119,6 +119,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "changelog/v0.7.2-beta.55",
                       "changelog/v0.7.2-beta.54",
                       "changelog/v0.7.2-beta.53",
                       "changelog/v0.7.2-beta.52",
@@ -459,6 +460,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "changelog/v0.7.2-beta.55",
                       "changelog/v0.7.2-beta.54",
                       "changelog/v0.7.2-beta.53",
                       "changelog/v0.7.2-beta.52",
@@ -825,6 +827,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "zh/changelog/v0.7.2-beta.55",
                       "zh/changelog/v0.7.2-beta.54",
                       "zh/changelog/v0.7.2-beta.53",
                       "zh/changelog/v0.7.2-beta.52",
@@ -1165,6 +1168,7 @@
                     "group": "Changelog",
                     "expanded": false,
                     "pages": [
+                      "zh/changelog/v0.7.2-beta.55",
                       "zh/changelog/v0.7.2-beta.54",
                       "zh/changelog/v0.7.2-beta.53",
                       "zh/changelog/v0.7.2-beta.52",

@@ -1,0 +1,9 @@
+---
+title: 'v0.7.2-beta.55'
+description: 'Safer collaboration closeout, Teamwork capacity recovery, and consistent workflow names.'
+---
+
+- Standardize "Paseo Collaboration" and "Paseo Collaborators" across the bundled workflow. The `trellis-meta` skill contains the bilingual terminology reference; existing command and protocol names are unchanged.
+- Routine Paseo Collaboration reconciliation no longer closes an idle Agent. It verifies closure, queue and background work, then rechecks current approval and the Git result before accepting it. Use the explicit interrupt path when you intend to stop the Agent.
+- Trellis Teamwork returns proven idle slots to its shared budget and gives queued first attempts priority over retries. On supported Linux hosts, exit verification includes the provider's process scope. If exit cannot be verified, the batch preserves the slot for reconciliation.
+- The original coordinator can retry once after a verified temporary failure, within the frozen plan's deadline and retry allowance. Content refusal, missing exit evidence and invalid reports do not trigger an automatic retry.

@@ -1,9 +1,9 @@
 ---
-title: 'Delegate implementation with Paseo'
+title: 'Implement with Paseo Collaboration'
 description: 'Use existing checkouts or worktrees, continue the same agent context, and accept results through the owning task.'
 ---
 
-Use Paseo when an authorized implementation package has a clear source owner, allowed paths and a verifiable result. The main agent supplies the package and accepts its result; the delegated agent completes implementation and checks without asking the user to supervise its intermediate steps. Use [Teamwork](/beta/guides/teamwork) for read-only investigation or review instead.
+Use "Paseo Collaboration" when an authorized work package has a clear source owner, allowed paths and a verifiable result. The main agent supplies the package and accepts its result; the "Paseo Collaborator" implements and checks it without asking the user to supervise intermediate steps. Use ["Trellis Teamwork"](/beta/guides/teamwork) for read-only investigation or review.
 
 ## Choose the source target
 
@@ -90,7 +90,7 @@ Keep a recovered turn's original `blocked` report. Reconciliation validates that
 | `retained`                                     | Source and evidence are preserved; the result has not been accepted                            |
 | Owner acceptance and integrated reconciliation | The exact result is accepted and the required resource/claim closure is established            |
 
-Normal reconciliation closes the provider runtime while preserving nonarchived history. Unknown create/send outcomes are inspected and reconciled by their saved identity, never probed by resending. Stop only owned input/background work; do not delete history, clear another agent's queue or infer closure from process absence.
+Routine reconciliation only observes an already closed Agent. If the Agent is merely idle, it preserves the checkout claim and prints the exact target. If you intend to stop that Agent, independently authorize `delegate-interrupt CHILD`; it can interrupt input that arrived after the last observation. Then reconcile the closed Agent and verify its queue, background work and Git proof. Unknown create/send outcomes are reconciled by their saved identity, without probing by resending.
 
 Keep precisely mapped reports from a closed retained attempt when a later package accepts the source. Their presence does not dirty otherwise accepted source, but does not prove that the old result was accepted or that a new input ran. Unmapped files, altered accepted results and unresolved writers still block acceptance. Release staging excludes `.trellis-delegation/`; do not remove its evidence to prepare a release.
 
