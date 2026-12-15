@@ -35,7 +35,7 @@ AI 的能力像藤蔓一样生长，充满活力但四处蔓延。Trellis 是 AI
 | **Workspace（工作区）** | 每个开发者的会话日志，让 AI 记住上次做了什么                                     | `.trellis/workspace/`                    |
 | **Task（任务）**        | 工作单元，包含需求文档和上下文配置                                               | `.trellis/tasks/`                        |
 | **Skill（技能）**       | 为需求、决策、方案、实施和收尾阶段提供指引，并支持 spec、记忆、协作与定制        | 各平台的 skills 目录                     |
-| Collaboration           | `trellis teamwork` / `paseo-based-parallelism`; main-session ownership           | `.trellis/agents/`                       |
+| 协作                    | 「Trellis 团队协作」负责只读工作；「Paseo 协作」负责获准的实施工作               | `.trellis/agents/`                       |
 | **Command（命令）**     | 显式会话入口：`finish-work`、`continue`，以及需要手动入口的平台上的 `start`      | 各平台的 commands 目录                   |
 | **Hook（钩子）**        | 自动触发的脚本，在主会话启动、阶段提示和规范加载时注入上下文（支持 hook 的平台） | `.claude/hooks/` 等                      |
 | **Journal（日志）**     | 会话记录文件，记录每次开发做了什么                                               | `.trellis/workspace/{name}/journal-N.md` |

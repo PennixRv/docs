@@ -6,10 +6,10 @@ title: 'Collaboration Roles'
 
 The main session owns requirements, design, implementation authorization and final acceptance. Trellis does not generate native `trellis-implement`, `trellis-check` or `trellis-research` subagents, or delegate work merely because a tool is available.
 
-| Mechanism                 | Instance              | Boundary                                                                                                                                                |
-| ------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `trellis teamwork`        | trellis teammates     | Explicit read-only questions and work packages; the main session integrates and accepts evidence                                                        |
-| `paseo-based-parallelism` | paseo delegated-agent | Complete implementation packages in independent worktrees during an authorized implementation phase; the main session integrates and accepts the result |
+| Mechanism             | Instance              | Boundary                                                                                                                                               |
+| --------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "Trellis Teamwork"    | "Trellis teammates"   | Read-only questions and work packages. The main agent reviews and accepts the evidence.                                                                |
+| "Paseo Collaboration" | "Paseo Collaborators" | Authorized implementation work packages in an approved existing checkout or an independent worktree. The main agent integrates and accepts the result. |
 
 Current roles live in `.trellis/agents/`: `teammate.md`, `teammate-profiles.json` and `teammate-profiles/` define read-only members; `delegated-worktree-primary-agent.md` and `worktree-delegation-node.md` define delegated worktree ownership. Use the native interfaces described by `trellis-teamwork` and `trellis-worktree-delegation` for instances, receipts, recovery and closure. A role file does not grant implementation permission.
 

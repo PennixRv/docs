@@ -35,7 +35,7 @@ Supported platforms: Claude Code, Cursor, OpenCode, Codex, Kiro, Kilo, Gemini CL
 | **Workspace** | Each developer's session logs, letting AI remember what was done last time                                                               | `.trellis/workspace/`                    |
 | **Task**      | A work unit containing requirements docs and context configuration                                                                       | `.trellis/tasks/`                        |
 | **Skill**     | Phase guidance for requirements, decisions, design, implementation, and closeout; support for specs, memory, teamwork, and customization | platform-specific skills dir             |
-| Collaboration | `trellis teamwork` / `paseo-based-parallelism`; main-session ownership                                                                   | `.trellis/agents/`                       |
+| Collaboration | "Trellis Teamwork" for read-only work; "Paseo Collaboration" for authorized implementation                                               | `.trellis/agents/`                       |
 | **Command**   | Explicit session entries: `finish-work`, `continue`, and manual `start` where needed                                                     | platform-specific commands dir           |
 | **Hook**      | Auto-triggered scripts that inject context at main-session startup, phase guidance and spec loading (platforms with hook support)        | `.claude/hooks/`, etc.                   |
 | **Journal**   | Session log files recording what was done in each development session                                                                    | `.trellis/workspace/{name}/journal-N.md` |

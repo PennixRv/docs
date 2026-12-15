@@ -6,14 +6,14 @@ title: '协作角色'
 
 主会话负责需求、方案、实施授权和最终接受。Trellis 不生成宿主原生 `trellis-implement`、`trellis-check`、`trellis-research` 子代理，也不根据工具可用性自动委派。
 
-| 机制                                       | 实例                               | 工作边界                                                                   |
-| ------------------------------------------ | ---------------------------------- | -------------------------------------------------------------------------- |
-| `trellis teamwork`（trellis团队协作）      | trellis teammates（团队成员）      | 主会话给出明确问题与只读工作包，成员返回证据；主会话整合与接受             |
-| `paseo-based-parallelism`（paseo并行协作） | paseo delegated-agent（委派agent） | 已批准的实施阶段，按完整工作包在独立工作树实施和验证；主会话负责集成与接受 |
+| 机制                 | 实例                 | 工作边界                                                                        |
+| -------------------- | -------------------- | ------------------------------------------------------------------------------- |
+| 「Trellis 团队协作」 | 「Trellis 团队成员」 | 成员按只读工作包返回证据，由主 Agent 审查和接受。                               |
+| 「Paseo 协作」       | 「Paseo 协作者」     | 在获准的现有 checkout 或独立工作树实施和验证完整工作包，由主 Agent 集成和接受。 |
 
 生成的角色位于 `.trellis/agents/`：`teammate.md`、`teammate-profiles.json` 和 `teammate-profiles/` 定义只读成员；`delegated-worktree-primary-agent.md` 和 `worktree-delegation-node.md` 定义委派工作树职责。使用 `trellis-teamwork` 或 `trellis-worktree-delegation` Skill 的原生接口管理实例、回执、恢复和结束。角色文件本身不授予实施权限。
 
-调整角色时先核对当前工作包、阶段和授权。成员与委派agent只使用宿主实际暴露的 Skills/MCP，不复制主会话身份或私有配置；阻塞返回 owner，由 owner 处理用户决定。历史摘要与恢复记录不扩大授权。
+调整角色时先核对当前工作包、阶段和授权。成员和协作者只使用应用宿主提供的 Skill 与 MCP 工具，不复制主会话身份或私有配置；将阻塞交给主 Agent，由主 Agent 处理需要用户决定的事项。历史摘要与恢复记录不扩大授权。
 
 Kiro 的 `.kiro/agents/trellis.json` 是主会话入口，保留其宿主激活与信任要求。普通 `trellis-check` Skill 仍用于当前实施的质量检查。
 
