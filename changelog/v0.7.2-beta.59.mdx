@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.59'
+description: 'Preserve Codex turn evidence when a task is completed in the same turn.'
+---
+
+- Record a valid Codex turn exit after completing a task that was first bound in the same turn.
+- On a rejected exit, identify missing evidence, changed task state, or a mismatch with the recorded question or blocker.
+- Update project assets with `trellis update`. Check a rejected exit before sending the final reply: the Codex Stop hook can request more work, but it cannot take back text already delivered.
