@@ -1,0 +1,9 @@
+---
+title: 'v0.7.2-beta.61'
+description: 'Give Teamwork members their own execution budgets and recover verified Codex attempts.'
+---
+
+- New schema-3 plans give each member 40 minutes by default, starting when the provider confirms that execution has begun. Queueing and setup do not spend that budget. An expired member is stopped and drained; the rest continue. Existing schema-2 plans retain their frozen deadline.
+- Review a verified report after the batch has drained even if the report's execution deadline has passed. Earlier dispositions stay intact.
+- Use `trellis teamwork resume` for an approved, verified interrupted Codex attempt with no usable report. It reopens the original thread and waits for a separate linked result.
+- Activity view v2 can recover lifecycle facts from long logs without using progress messages as activity evidence. Partial coverage remains explicit, and activity and history are reported separately.
