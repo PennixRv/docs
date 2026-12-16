@@ -49,7 +49,7 @@ trellis teamwork batch TASK_DIR/plan.json --task TASK_DIR --json
 
 schema-2 内容报告包含 `schema_version: 2`、`status`、`answer`、非空 `evidence` 及 `limitations`、`unresolved`、`deviations` 数组。交互式回复直接返回该 JSON；受管报告还须原样复制本次派发身份并写入指定路径。provider 的 `done`、模型的 `complete` 或 `ALL_ACCEPTED` 均不代表原生任务已接受。非法或空报告明确失败；历史报告标记为 `legacy`，不推造新版有效回答。
 
-预检不启动 provider，并返回 `processProbe: not_run`。真实执行会核对 provider 公布的模型与思考深度，负责重试、验证报告、确认进程结束，并持久化终态回执。结果为 `ALL_ACCEPTED`、`SETTLED_WITH_FAILURE` 或 `RECONCILIATION_REQUIRED`。任务接受仍由主协调者通过原生阶段操作完成。
+预检不启动 provider，并返回 `processProbe: not_run`。真实执行会核对 provider 公布的模型与思考深度，验证报告、确认进程结束，并持久化回执。收到 `AWAITING_REVIEW` 时，主 Agent 先用 `trellis teamwork review --help` 查看参数，再用 `trellis teamwork review` 按冻结计划逐份接受或驳回报告。其他结果为 `ALL_ACCEPTED`、`SETTLED_WITH_FAILURE` 和 `RECONCILIATION_REQUIRED`。接受报告不等于接受任务；任务验收仍由主 Agent 在原生阶段操作中完成。
 
 已有终态回执会直接返回，不再次派发。不确定的 attempt 需要对账并保留容量，即使协调器已退出也不例外。协调器停止不代表其 provider 进程已停止；未解决的容量保留会阻止会话清理及容量复用，不能通过删除保留文件绕过准入。
 

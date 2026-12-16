@@ -38,6 +38,6 @@ Trellis 支持 22 个平台（Claude Code、Cursor、OpenCode、Codex、Kiro、K
 
 22 平台共享 `.trellis/` 核心、阶段合同和 Skills。生成器按宿主输出主会话 Hook、plugin、extension、command 或 Skill；没有原生子代理角色和执行器。具体启用与信任要求以生成配置及宿主回执为准。Codex 的 Hook 不等于全平台强制执行；Kiro 的 `trellis` agent 是主入口。
 
-协作统一使用 [当前协作角色](/zh/advanced/custom-agents) 中的 trellis团队协作与 paseo并行协作，不能从某个平台原生支持多 agent 推导自动委派。新增平台前先完成旧项目原生更新，避免重新初始化绕过退休资产冲突。
+协作使用 [当前协作角色](/zh/advanced/custom-agents) 中的 Trellis 小队和 Paseo 协作。平台原生支持多 Agent，并不意味着会自动委派。新增平台前，先走原生更新流程升级旧项目，让更新程序检查已退役资产的冲突。
 
 检查生成文件时，分别验证主会话上下文、阶段提示、spec、shell 身份与 Skills 发现；生成成功不代表所有宿主现场事件均已验收。
