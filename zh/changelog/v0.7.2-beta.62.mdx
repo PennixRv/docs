@@ -1,0 +1,10 @@
+---
+title: 'v0.7.2-beta.62'
+description: '支持在任务交接后结清交接前已收集的待审批次。'
+---
+
+在 Linux（包括 WSL）或 macOS 上，任务现所有者可用 `trellis teamwork reconcile` 预览交接前遗留的待审批次。核对预览后，用 `--execute --retain-historical-reports <previewSha256> --reason <text>` 保留未裁决的原报告而不采纳，并保留已有的匹配裁决。
+
+命令要求有可持久核实的原尝试退出证据，先写入 `HISTORICAL_SETTLED` 回执，再解除该批次的迁移占用。任务原有结论不变；满足其余条件后，仍需单独执行归档。
+
+将 CLI、Core 和已安装的 Paseo adapter 升到同一版本，再用 `trellis update` 刷新项目资产。

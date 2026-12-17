@@ -1,0 +1,10 @@
+---
+title: 'v0.7.2-beta.62'
+description: 'Settle a collected Teamwork batch from before a task handoff.'
+---
+
+On Linux and macOS, including WSL, the current task owner can use `trellis teamwork reconcile` to preview a collected batch left awaiting review after a task handoff. With the preview digest, `--execute --retain-historical-reports <previewSha256> --reason <text>` preserves undecided reports without adopting them and retains any matching original verdict.
+
+The command requires durable proof that the original attempts exited. It records `HISTORICAL_SETTLED` before releasing the batch's relocation hold. Existing task outcomes stay intact; archive the task separately when its other requirements are met.
+
+Install the CLI, Core and any Paseo adapter at the same version, then run `trellis update` to refresh the managed project assets.
