@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.64'
+description: 'Revalidate unchanged dependencies where the evidence expired.'
+---
+
+If dependency evidence expires during active delivery, use `task.py phase admission` to refresh it for the same recorded dependencies. Delivery still rejects stale or blocked evidence, and the refresh does not replace the implementation contract or ask for authorization again.
+
+This release includes the approval and change-routing fixes from `0.7.2-beta.63`. Update the active project assets after installing the matching CLI, Core, and optional Paseo adapter.
