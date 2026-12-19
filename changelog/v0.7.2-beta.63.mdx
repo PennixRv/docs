@@ -1,0 +1,10 @@
+---
+title: 'v0.7.2-beta.63'
+description: 'Reuse explicit approval and revisit only the workflow decisions affected by a change.'
+---
+
+In Codex, an explicit reply to a verified, displayed candidate can now be recorded without asking the user to repeat the same decision. Accepting a design alone still does not authorize implementation. When only implementation authorization is missing, Trellis can ask for that authorization separately, including after a valid design omission with a reviewed contract.
+
+Additions within the agreed scope stay with the current work and verification. Adding unrelated implementation evidence no longer clears route dependency admission, and changes to bound dependencies still require revalidation. A new contract or an expanded permission still requires its own review.
+
+Install matching CLI, Core, and any optional Paseo adapter versions. Run `trellis update` for the active project, then verify the actual workflow, skills, and trusted Codex hooks.
