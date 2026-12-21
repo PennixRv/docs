@@ -162,7 +162,7 @@ TASK_DIR=$(./.trellis/scripts/task.py create "新增用户登录" \
 
 # curate 条目：在编辑器里改 jsonl，或用 add-context：
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
-  ".trellis/spec/backend/index.md" "后端开发指南"
+  ".trellis/spec/index.md" "项目开发指南"
 ./.trellis/scripts/task.py add-context "$TASK_DIR" check \
   ".trellis/spec/cli/unit-test/conventions.md" "单测约定"
 # target：implement | check（自动补 .jsonl）
@@ -322,14 +322,14 @@ task.py cancel   →  提供原因和证据引用后设为 "cancelled"
 
 ```jsonl
 {"file": ".trellis/spec/guides/index.md", "reason": "跨包思维指引"}
-{"file": ".trellis/spec/cli/backend/index.md", "reason": "后端开发指南——本次改动涉及 Python 脚本"}
-{"file": ".trellis/spec/cli/backend/script-conventions.md", "reason": "脚本规范"}
+{"file": ".trellis/spec/cli/index.md", "reason": "CLI 包开发指南"}
+{"file": ".trellis/spec/cli/script-conventions.md", "reason": "脚本规范"}
 {"file": ".trellis/tasks/.../research/auth-library-comparison.md", "reason": "三方库选型依据"}
 ```
 
 **jsonl 该放什么**：
 
-- **Spec 文件**（`.trellis/spec/<pkg>/<layer>/index.md` + 具体 guideline 文件）：和任务相关的规范
+- **规范文件**：适用的项目或包索引，以及与任务相关的主题文件
 - **Research 文件**（`{TASK_DIR}/research/*.md`）：reader 要参考的调研产出
 
 **不该放什么**：
@@ -344,7 +344,7 @@ task.py cancel   →  提供原因和证据引用后设为 "cancelled"
 ```bash
 # 添加实现阶段 spec 上下文
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
-  ".trellis/spec/cli/backend/script-conventions.md" "本任务涉及脚本规范"
+  ".trellis/spec/cli/script-conventions.md" "本任务涉及脚本规范"
 
 # 添加 planning 阶段产出的 research
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
@@ -580,10 +580,10 @@ export default function UserProfile(props: any) {
 
 #### 3.3.1 Code-Spec vs Guide
 
-| 类型          | 位置                                            | 用途               | 内容形态                                               |
-| ------------- | ----------------------------------------------- | ------------------ | ------------------------------------------------------ |
-| **Code-Spec** | `<layer>/*.md`（如 `backend/`、`cli/backend/`） | "如何安全地实现"   | 签名、契约、验证矩阵、Good / Base / Bad 用例、必需测试 |
-| **Guide**     | `guides/*.md`                                   | "动手前该想到什么" | 思考清单、问题、指向具体 spec 的链接                   |
+| 类型         | 位置                                               | 用途               | 内容形态                             |
+| ------------ | -------------------------------------------------- | ------------------ | ------------------------------------ |
+| **代码规范** | 项目或包的具体主题，如 `cli/script-conventions.md` | 如何安全实施       | 签名、契约、校验、示例和测试         |
+| **Guide**    | `guides/*.md`                                      | "动手前该想到什么" | 思考清单、问题、指向具体 spec 的链接 |
 
 如果你写的是"别忘了检查 X"——放 guide。如果你写的是"X 接受 `{field: type, …}`，返回 `{…}`，错误矩阵如下，必须覆盖这些测试"——放 code-spec。
 
@@ -606,7 +606,7 @@ export default function UserProfile(props: any) {
 
 #### 3.3.4 对比示例
 
-一条合格的 **Convention**（放在 `backend/database-guidelines.md`）：
+一条合格的 **Convention**（放在 `database-guidelines.md`）：
 
 ````markdown
 #### Convention：用 ORM batch 方法，别在循环里一条一条写 DB

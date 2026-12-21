@@ -157,7 +157,7 @@ TASK_DIR=$(./.trellis/scripts/task.py create "Add user login" \
 
 # Curate entries — either edit the jsonl in your editor, or use add-context:
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
-  ".trellis/spec/backend/index.md" "Backend development guide"
+  ".trellis/spec/index.md" "Project development guide"
 ./.trellis/scripts/task.py add-context "$TASK_DIR" check \
   ".trellis/spec/cli/unit-test/conventions.md" "Unit test conventions"
 # target arg: implement | check (shorthand, auto-appends .jsonl)
@@ -315,18 +315,18 @@ The selected business phase and its status are stored under `meta.task_workflow`
 
 `task.py create` does not seed context manifests. The first `add-context` creates the selected JSONL. Existing manifests remain ordinary data; hint rows without a `file` field are not file references.
 
-**Example curated `implement.jsonl` after AI review** (`dev_type=backend` monorepo):
+**Example curated `implement.jsonl` for changes to a CLI package**:
 
 ```jsonl
 {"file": ".trellis/spec/guides/index.md", "reason": "Shared cross-package thinking guides"}
-{"file": ".trellis/spec/cli/backend/index.md", "reason": "Backend dev guide — task touches Python scripts"}
-{"file": ".trellis/spec/cli/backend/script-conventions.md", "reason": "Script conventions for the affected files"}
+{"file": ".trellis/spec/cli/index.md", "reason": "CLI package development guide"}
+{"file": ".trellis/spec/cli/script-conventions.md", "reason": "Script conventions for the affected files"}
 {"file": ".trellis/tasks/.../research/auth-library-comparison.md", "reason": "Library choice rationale"}
 ```
 
 **What belongs in the jsonl**:
 
-- **Spec files** (`.trellis/spec/<pkg>/<layer>/index.md` + specific guideline files) that apply to this task's domain
+- **Spec files** (the applicable project or package index and specific topic files)
 - **Research files** (`{TASK_DIR}/research/*.md`) the reader needs to consult
 
 **What does NOT belong**:
@@ -341,7 +341,7 @@ When JSONL context is not used, the main session or a relevant Skill can read th
 ```bash
 # Add implementation spec context
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
-  ".trellis/spec/cli/backend/script-conventions.md" "Script conventions for this task"
+  ".trellis/spec/cli/script-conventions.md" "Script conventions for this task"
 
 # Add research produced during planning
 ./.trellis/scripts/task.py add-context "$TASK_DIR" implement \
@@ -580,10 +580,10 @@ Write specs as concise, code-backed guidance. Include the signatures, behavior, 
 
 #### 3.3.1 Code-Spec vs Guide
 
-| Type          | Location                                          | Purpose                              | Content style                                                                 |
-| ------------- | ------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
-| **Code-Spec** | `<layer>/*.md` (e.g., `backend/`, `cli/backend/`) | "How to implement safely"            | Signatures, contracts, validation matrix, good/base/bad cases, required tests |
-| **Guide**     | `guides/*.md`                                     | "What to think about before writing" | Checklists, questions, pointers into specs                                    |
+| Type          | Location                                                       | Purpose                              | Content style                                             |
+| ------------- | -------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------- |
+| **Code-Spec** | A project or package topic such as `cli/script-conventions.md` | "How to implement safely"            | Signatures, contracts, validation matrix, examples, tests |
+| **Guide**     | `guides/*.md`                                                  | "What to think about before writing" | Checklists, questions, pointers into specs                |
 
 If you're writing "don't forget to check X", put it in a guide. If you're writing "X accepts `{field: type, ...}` and returns `{...}`; here are the error cases and the required tests", put it in a code-spec.
 
@@ -606,7 +606,7 @@ For commands, APIs, data schemas, or cross-layer behavior, describe the relevant
 
 #### 3.3.4 Concrete contrast
 
-A **good Convention entry** (`backend/database-guidelines.md`):
+A **good Convention entry** (`database-guidelines.md`):
 
 ````markdown
 #### Convention: Use ORM batch methods, never loop single-row DB calls

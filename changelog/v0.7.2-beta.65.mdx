@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.65'
+description: 'Separate common workflow rules from project engineering specs.'
+---
+
+Common rules such as task relationships and approval are available from the workflow and its phase skills, even in projects without `.trellis/spec/`. Project owners can organize engineering specs by actual packages and topics; Trellis no longer treats frontend and backend as default spec categories.
+
+Startup and package context now find existing indexes without mistaking a missing optional index for an unfinished migration. A normal update preserves locally maintained specs and still refreshes explicitly configured registry specs through the existing conflict flow. It does not rename project folders.
