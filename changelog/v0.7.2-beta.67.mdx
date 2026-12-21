@@ -1,0 +1,8 @@
+---
+title: 'v0.7.2-beta.67'
+description: 'Protect managed Teamwork budgets and identify execution timeouts.'
+---
+
+New managed Teamwork plans enforce the default per-member execution budget as a minimum, currently 40 minutes. A plan can raise that budget, but a lower value is rejected rather than changed silently. A member may finish sooner. Independent `teamwork run --timeout` probes still have their own wait limit.
+
+Activity now distinguishes execution-budget expiry from missing or invalid reports and provider failures. Existing admitted batches and historical reports keep their original outcomes.
