@@ -73,6 +73,8 @@ python3 .trellis/scripts/task.py turn record --help
 
 真正的 `turn record` 仍需准确的 Hook 调用票据。从项目根目录执行一条直接 Python 命令，不和其他 shell 操作混合。工具返回答案或局部测试通过，都不等于任务完成。
 
+主控普通有界回复不再使用 scope 参数。以 `--user-instruction` 绑定本次完整指令，多行 UTF-8 原文改用 `--user-instruction-file`，并用 `--result` 绑定最终答复中的准确结果片段。旧 inspection、explanation、maintenance、handoff-admission scope 已拒绝。活动任务仍可自动判断有界请求；这些检查证明出处和一致性，不证明语义完成。进度追问先答再继续尚未完成的已授权工作；真实等待说明依赖及实际接续入口，没有安排事件时不承诺自动恢复。
+
 ## 接受源码与关闭运行资源分别取证
 
 审查准确候选版本、输入消费、全部源码提交、净差、检查和剩余事项。按目标模式接受源码后，用准确 acceptance 引用执行原生核销。根仓 submodule gitlink 与组件源码分别接受。

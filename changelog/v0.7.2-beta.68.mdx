@@ -1,0 +1,12 @@
+---
+title: 'v0.7.2-beta.68'
+description: 'Bind bounded replies to the current request and result, without forcing active tasks to run indefinitely.'
+---
+
+Ordinary Codex bounded replies now bind the complete current user instruction and an exact result excerpt in the final reply. The old `inspection`, `explanation`, `maintenance`, and `handoff_admission` scope arguments are removed. Existing exit evidence using those scopes must be recorded again through the new interface.
+
+Use `--user-instruction-file` for UTF-8 multiline or long instructions; it shares the instruction check with `--user-instruction` without allowing shell expansion or compound commands. Attachment-only empty native text remains supported for ordinary bounded replies, not for approval or user-stop evidence.
+
+Task-bound waits still require the corresponding native phase. A separate bounded request can report its own blocker without freezing an unrelated task, but must bind its current instruction and explicit final question or blocker. Candidate review, task completion, interruption, and the two-correction Stop limit retain their native checks.
+
+Workflow guidance distinguishes a completed batch from the agreed endpoint, consumes real synchronous answers, and requires an actual resume entry before promising automatic recovery. Automatic bounded replies remain available during active tasks. Instruction and output binding establish provenance and consistency, not a guarantee that the model understood the stopping boundary.
