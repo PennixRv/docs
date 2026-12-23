@@ -1,0 +1,18 @@
+---
+title: 'v0.7.2-beta.69'
+description: 'Recover consumed task ownership directly while preserving the current task and its authorization boundaries.'
+---
+
+## Bug Fixes
+
+### `task.py transfer recover`
+
+An explicitly authorized direct session can now recover `consumed` ownership without another handoff package or claim/consume cycle. Recovery requires the existing package identity, current generation, freshly inspected continuity digest, and a reason.
+
+Recovery preserves the caller's current task, including another consumed task. Use `task.py start` separately to select the recovered task; neither operation lifts a user pause or grants implementation authorization.
+
+The native writer fence is persisted before old task pointers are cleared. Interrupted recovery remains retryable at its recorded generation, with prior targets and reasons retained in `recovery_history`. This fence does not stop an old process from writing source files directly.
+
+## Upgrade
+
+Update Trellis through its installation owner, then run the normal project asset update. See [task ownership recovery](/beta/guides/task-layout#recover-an-unavailable-consumed-owner) for the inspection and recovery sequence.

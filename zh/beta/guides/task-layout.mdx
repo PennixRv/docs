@@ -49,3 +49,24 @@ python3 .trellis/scripts/task.py migrate-layout
 已接纳的所有权交接，仅允许其当前目标会话在活动指针匹配时迁移。所有权交接在 `consume` 成功时完成，之后的普通任务修改不会推进 handoff 代次；需要查看当前投影时使用只读 `transfer status --include-current`。若在 `claim` 前路径更新改变了连续性摘要，使用原生 claim 恢复核对。历史来源摘要和交接包摘要保持不变。迁移不会重新授予历史权限，也不会执行待办业务动作。
 
 迁移验收应比较任务数量和状态，检查完成月份与父子关系，核对 `current` 及活动任务的 `phase show`，并确认最终预览为空。Release 文档描述稳定版行为，本页描述 beta 布局。
+
+## 接续无法联系的 consumed owner
+
+从 `0.7.2-beta.69` 开始，获得明确授权的直接目标会话可以接续 consumed 归属，不必要求旧 owner 再创建一次交接：
+
+```bash
+python3 .trellis/scripts/task.py transfer status \
+  --task-id <id> --task-path <path> --include-current
+python3 .trellis/scripts/task.py transfer recover \
+  --task-id <id> --task-path <path> \
+  --package-id <existing-package-id> --package-digest <existing-package-digest> \
+  --expected-generation <observed-generation> \
+  --expected-continuity-digest <current-continuity-digest> \
+  --reason "<authorized recovery reason>" --explicit-user-request
+```
+
+传入摘要前，先核对当前任务、阶段、授权和 Git 投影。恢复接受消费后合法产生的变化，同时保留原始来源和包绑定。它先隔离旧代次，再只清理仍指向本任务的旧指针，最后将新目标登记为 `consumed`。
+
+恢复保留调用者的当前任务及另一任务的归属。获得切换授权后，独立使用 `task.py start <path>` 选择任务；返回另一任务也使用该入口。恢复和 start 均不改变 blocked 阶段、用户暂停或实施授权。
+
+恢复失败后重新读取 status，沿已记录代次重试 recover。同一目标、相同投影的重试不再消耗代次；另一授权目标或新投影必须登记新代次及审计。不得借 claim/consume 或编辑运行态绕过中间恢复。原生围栏不证明旧进程已经停止，也不阻止直接源码写入；真实业务接管前应先处理该风险。

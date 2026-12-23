@@ -49,3 +49,24 @@ Recovery validates all inputs before restoring them. External changes or path co
 An already consumed ownership transfer can move only in its current target session with a matching active pointer. Ownership transfer is complete at `consume`; ordinary task edits after that point do not advance the handoff generation. Use read-only `transfer status --include-current` to inspect the current projection. If a path update changes the continuity digest before `claim`, use the native claim recovery check. Historical source and package digests remain unchanged. A migration does not reactivate historical authorization or execute pending business actions.
 
 Before considering migration complete, compare task counts and statuses, check retained completion months and parent/child links, inspect `current` and the active task's `phase show`, and verify that the final preview is empty. Release documentation describes the stable version; this page describes the beta layout.
+
+## Recover an unavailable consumed owner
+
+From `0.7.2-beta.69`, an explicitly authorized direct target session can recover consumed ownership without asking the old owner to create another handoff:
+
+```bash
+python3 .trellis/scripts/task.py transfer status \
+  --task-id <id> --task-path <path> --include-current
+python3 .trellis/scripts/task.py transfer recover \
+  --task-id <id> --task-path <path> \
+  --package-id <existing-package-id> --package-digest <existing-package-digest> \
+  --expected-generation <observed-generation> \
+  --expected-continuity-digest <current-continuity-digest> \
+  --reason "<authorized recovery reason>" --explicit-user-request
+```
+
+Reconcile the live task, phase, authorization, and Git projection before passing its digest. Recovery acknowledges legitimate post-consume changes while preserving the original source/package binding. It fences the previous generation before clearing only old pointers that still reference this task, then records the new target as `consumed`.
+
+Recovery preserves the caller's current task and the other task's ownership. When switching is authorized, use `task.py start <path>` separately; return to the other task through the same entry point. Neither recovery nor start changes a blocked phase, user pause, or implementation authorization.
+
+If recovery fails, inspect status again and retry recover at the recorded generation. A retry by the same target with the same projection does not spend another generation. Another authorized target or a changed projection requires a new audited generation. Do not use claim/consume or edit runtime files to bypass a pending consumed recovery. The native fence does not prove an old process is stopped or prevent direct source writes; resolve that risk before real business takeover.

@@ -1,0 +1,18 @@
+---
+title: 'v0.7.2-beta.69'
+description: '直接接续 consumed 任务归属，保留当前任务及既有授权边界。'
+---
+
+## Bug Fixes
+
+### `task.py transfer recover`
+
+获得明确授权的直接会话现在可以接续 `consumed` 归属，无需生成新交接包或重新 claim/consume。恢复必须提供既有包身份、当前代次、刚核对的连续性摘要和原因。
+
+恢复保留调用者的当前任务，包括另一项 consumed 任务。随后独立使用 `task.py start` 选择已恢复任务；两种操作均不会解除用户暂停或授予实施权限。
+
+原生写入围栏先于旧任务指针清理落盘。中断后可沿已记录代次重试，`recovery_history` 保留前目标及原因。该围栏不能阻止旧进程直接写入源码文件。
+
+## Upgrade
+
+通过安装 owner 更新 Trellis，再执行正常项目资产更新。[任务归属恢复](/zh/beta/guides/task-layout#接续无法联系的-consumed-owner)给出现场核对及恢复步骤。
