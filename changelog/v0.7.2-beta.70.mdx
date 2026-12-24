@@ -1,0 +1,22 @@
+---
+title: 'v0.7.2-beta.70'
+description: 'Keep bounded results literal, avoid full-answer replay during text correction, and continue in-scope read-only checks directly.'
+---
+
+## Bug fixes
+
+### One complete reply at turn closeout
+
+A successful ordinary `task.py turn record --kind bounded_reply` now returns `required_final_text`, the exact `--result` passage to include in the final reply. Keep its punctuation and Markdown unchanged; a paraphrase does not satisfy the existing result binding. The passage is echoed to the caller, not added to persistent turn state.
+
+Closeout guidance keeps the full answer after successful recording. If Stop only reports a missing bounded result and the evidence is still valid, the correction asks for the missing passage rather than another full answer or another recording. State changes and unfinished work still require their normal recovery or continuation.
+
+Stop cannot retract an already delivered message. These changes improve the normal and known correction paths; they do not guarantee that a model will always follow the guidance.
+
+### In-scope read-only checks
+
+Workflow, intake and Codex guidance now explicitly continue nonsecret read-only checks within the authorized investigation without per-file approval. Actual access denials and material scope, cost or disclosure choices retain their existing boundaries.
+
+## Upgrade
+
+Update Trellis through its installation owner, then update project assets. Review and trust the changed Codex Hook through the native interface. No task or ownership migration is required.
