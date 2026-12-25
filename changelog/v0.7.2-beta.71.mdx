@@ -1,0 +1,24 @@
+---
+title: 'v0.7.2-beta.71'
+description: 'Answer taskless questions without manual turn recording, while preserving task-bound exit protection.'
+---
+
+## Bug fixes
+
+### Native observation for taskless replies
+
+A new native Codex turn that has no task association, active run or formal approval can answer directly without `task.py turn record`. Stop records the actual reply's digest and length instead of requiring the model to reproduce the current prompt and a predeclared result passage. Prompt and reply plaintext are not stored.
+
+This observation is not proof that the answer is complete or correct, and it grants no permission. If the turn binds a task, clearing the pointer, switching tasks or archiving does not restore taskless eligibility. Questions asked while a task remains bound still use the explicit exit contract.
+
+Existing turns without native eligibility keep explicit recording. Valid explicit recordings retain exact result matching and `required_final_text`; invalid evidence cannot silently fall back to native observation. Pending synchronous input, interrupted turns, missing reply text and invalid native state do not establish successful observation.
+
+### Usable evidence locators and recovery
+
+Explicit turn evidence accepts URL fragments, query strings and Unicode locators. References must contain 1–512 characters without whitespace or control characters and are not dereferenced by recording. Invalid references identify the affected argument instead of being reported as missing evidence.
+
+Updated guidance separates taskless replies from task-bound exits and directs failed calls to correct their specific cause rather than reconstructing prompts, reusing tickets or repeating unchanged calls.
+
+## Upgrade
+
+Update through the installation owner, then run native project update and review changed Codex Hooks through native trust. No task or ownership migration is required. Start a real new turn to obtain native taskless eligibility; do not edit session state. Stop cannot retract an already delivered reply or certify semantic completion.
