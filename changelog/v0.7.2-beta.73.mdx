@@ -1,0 +1,18 @@
+---
+title: 'v0.7.2-beta.73'
+description: 'Record managed Teamwork report dispositions before subsequent implementation or delivery.'
+---
+
+## Bug Fixes
+
+### Teamwork report disposition
+
+The bundled `trellis-teamwork` Skill and direct references now require report review and native disposition after a managed batch or resume is fully collected, before subsequent implementation, unrelated work or final delivery.
+
+Inspect each report against its frozen criteria and necessary evidence, then use `teamwork review` with the exact artifact identity and an evidence-backed acceptance or rejection. Necessary bounded evidence reads remain allowed; missing facts must not become automatic acceptance.
+
+Accepting a review report is not product or native task acceptance and must not wait for suggested fixes to pass. Prose agreement and source changes do not update the native receipt or activity capsule. This is guidance, not runtime enforcement. The long foreground waits introduced in beta.72 remain unchanged.
+
+## Upgrade
+
+Update through the installation owner, then run `trellis update` in each consumer project. Review locally customized Teamwork guidance. No task, ownership, budget or stored-data migration is required; existing pending reports still require the owning main agent's explicit review.

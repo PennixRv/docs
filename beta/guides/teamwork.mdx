@@ -88,6 +88,10 @@ coordinator keeps the guard until native reconciliation proves settlement.
 
 From `0.7.2-beta.72`, the Codex host continuation contract explicitly uses `exec_command` with `yield_time_ms=30000` for a known long managed batch or resume. From the first continuation, use `write_stdin` with the original `session_id`, `chars=""`, and `yield_time_ms=300000`. An empty slice or elapsed window retains that same long wait; do not probe with short waits, reread instructions or repeatedly reason about progress. Completion can return early and native interruption remains available. These host wait ceilings do not change teammate budgets or enforce model behavior; other hosts keep their declared interfaces and bounds.
 
+## Report disposition after collection
+
+From `0.7.2-beta.73`, after a managed batch or resume is fully collected, inspect each report and the evidence needed for its frozen criteria. Record the exact artifact's acceptance or rejection with `teamwork review` before subsequent implementation, unrelated work or final delivery, then inspect the updated receipt. Necessary bounded evidence reads remain allowed; unresolved facts must not be auto-accepted. Report acceptance is not product or native task acceptance, so do not defer it until suggested fixes pass. Prose agreement or starting a fix does not update the native receipt or capsule.
+
 ## Recovering an unavailable foreground handle
 
 From `0.7.2-beta.12`, use `trellis teamwork reconcile PLAN --task TASK_DIR --wait 30` when the original batch handle is unavailable. A 1–60 second observation budget does not extend execution. The read-only result binds the same session, batch, plan hash and deadline: `pending` allows another observation; `settled` includes the verified receipt and batch result; `reconciliation_required` or `blocked` identifies the recovery/proof still needed. Reports remain subject to main-agent review.
