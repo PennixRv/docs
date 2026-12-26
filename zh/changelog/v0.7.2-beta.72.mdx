@@ -1,0 +1,18 @@
+---
+title: 'v0.7.2-beta.72'
+description: '明确 Codex 上受管 Teamwork 批次及恢复执行的原生长等待。'
+---
+
+## Bug Fixes
+
+### Teamwork 前台接续
+
+内置 `trellis-teamwork` Skill 及直接参考现在明确 Codex 上受管批次和恢复执行的长等待参数：首次 `exec_command` 使用 `yield_time_ms=30000`；从第一次 `write_stdin` 起，始终使用原会话、空 `chars` 和 `yield_time_ms=300000`。
+
+空输出或单次等待窗口到期后，继续原句柄及长等待，不先做短轮询、不重读指令或反复推理进度。进程完成可提前返回，原生中断仍可使用。其他宿主保持自己声明的接口和范围。
+
+本次修改指导与分发，不新增运行时强制能力。既有护栏不拦截 `write_stdin`，也不保证模型零唤醒。丢失句柄时仍使用 `reconcile --wait 30`；队员预算、取消、退出核验及报告语义接受保持原义。
+
+## Upgrade
+
+通过安装 owner 更新，再在各消费项目运行 `trellis update`。本地定制过的 Teamwork Skill 及参考须对照新接续合同审阅。无需迁移任务、归属或存储数据。

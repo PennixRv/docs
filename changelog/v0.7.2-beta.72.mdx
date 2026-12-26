@@ -1,0 +1,18 @@
+---
+title: 'v0.7.2-beta.72'
+description: 'Specify native long waits for managed Teamwork batches and resumes on Codex.'
+---
+
+## Bug Fixes
+
+### Teamwork foreground continuation
+
+The bundled `trellis-teamwork` Skill and its direct references now specify native long waits for managed batches and resumes on Codex: start with `exec_command` and `yield_time_ms=30000`, then use the original session, empty `chars`, and `yield_time_ms=300000` from the first `write_stdin` continuation.
+
+Empty output or an expired wait window retains the same handle and long wait, without short polling probes, instruction rereads or repeated progress reasoning. Completion can return early, and native interruption remains available. Other hosts retain their own declared interfaces and bounds.
+
+These are guidance and distribution changes, not runtime enforcement. The existing guard does not intercept `write_stdin` or guarantee zero model wake-ups. Lost-handle recovery remains `reconcile --wait 30`; teammate budgets, cancellation, verified drain and semantic report acceptance are unchanged.
+
+## Upgrade
+
+Update through the installation owner, then run `trellis update` in each consumer project. Review any locally customized Teamwork Skill and references against the new continuation contract. No task, ownership or stored-data migration is required.

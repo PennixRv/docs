@@ -63,6 +63,10 @@ schema-2 内容报告包含 `schema_version: 2`、`status`、`answer`、非空 `
 
 调度和监控由 CLI 控制。宿主提前返回时，主代理静默续接原句柄，不重复播报、查询状态或新开批次。Codex 安装 CLI 等待投影和宿主支持范围内的 PreToolUse 护栏；它不能阻止模型唤醒、普通发言或宿主未提供 Hook 的工具，这些仍受 Skill 义务约束。失联现场保留护栏，直到原生核销证明结算完成。
 
+## 前台宿主接续
+
+从 `0.7.2-beta.72` 起，Codex 的宿主接续合同明确要求：已知长时运行的受管 batch 或恢复执行，首次 `exec_command` 使用 `yield_time_ms=30000`；从第一次接续起，`write_stdin` 使用原 `session_id`、`chars=""` 和 `yield_time_ms=300000`。空输出或单次窗口到期后仍继续同一长等待，不做短探测、不重读指令或反复推理进度。完成可提前返回，原生中断仍可使用。宿主等待上限不改变队员预算，也不强制模型行为；其他宿主保持自己的接口和范围。
+
 ## 原前台等待句柄不可用时恢复观察
 
 从 `0.7.2-beta.12` 起，原 batch 句柄不可用时使用 `trellis teamwork reconcile PLAN --task TASK_DIR --wait 30`。单次观察预算为 1–60 秒，不延长执行；只读结果绑定同一 session、batch、planHash 和 deadline。`pending` 允许再次观察，`settled` 包含经校验的持久回执和 batch 结果，`reconciliation_required` 或 `blocked` 说明仍需恢复或补足的证明。报告仍由主 Agent 审查。
